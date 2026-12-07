@@ -1,0 +1,13 @@
+<form id="convfrm" class="form-grid">
+    <label for="to">{$to}</label>
+    <input type="text" name="to" id="to" autocomplete="off" />
+    <label for="message">{$message}</label>
+    <textarea rows="6" name="message" id="message"></textarea>
+    <div class="full form-actions">
+        <a class="linkbtn" href="/bbcode.php" target="_blank" rel="noopener">BBCode</a>
+        <span id="res"></span>
+        <span class="spacer"></span>
+        <button type="button" class="preview" data-refto="#message">{$preview}</button>
+        <input type="submit" value="{$send}" />
+    </div>
+</form>

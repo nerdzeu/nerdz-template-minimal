@@ -1,0 +1,119 @@
+<div id="main" class="split project">
+    <aside id="left_col" class="sticky" aria-label="{$project}">
+        <div class="card profile-card">
+            <a href="/{$name4link_n}"><img src="{$photo_n}#" alt="{$name_n}" class="avatar-xl" width="112" height="112" onerror="this.src='{$onerrorimgurl_n}'" /></a>
+            <h1 class="display-name">{$name_n}</h1>
+            <div class="handle">{$owner}: <a href="/{$owner4link_n}">{$owner_n}</a></div>
+        {if="$canshowmenu_b"}
+            <div class="profile-actions">
+                {if="$canifollow_b"}
+                <button type="button" id="follow" class="project" data-id="{$id_n}">{$follow}</button>
+                {else}
+                <button type="button" id="unfollow" class="project" data-id="{$id_n}">{$unfollow}</button>
+                {/if}
+            </div>
+        {/if}
+            <div class="profile-stats">
+                <a href="/{$name4link_n}members"><strong>{$members_n}</strong>{$members}</a>
+                <a href="/{$name4link_n}followers"><strong>{$users_n}</strong>Followers</a>
+                <a href="/{$name4link_n}interactions"><strong>↔</strong>{$interactions}</a>
+            </div>
+            <div class="profile-actions">
+                <button type="button" class="extra-toggle" aria-expanded="false">{$information}</button>
+            </div>
+        </div>
+        <div class="side-section profile-extra">
+            <div class="card">
+                <div class="title">{$information}</div>
+                <dl class="facts">
+                    <dt>{$created}</dt><dd>{$creationtime_n}</dd>
+                    <dt>{$id}</dt><dd>{$id_n}</dd>
+                    {if="!empty($website_n)"}<dt>{$website}</dt><dd><a href="{$website4link_n}#" target="_blank" rel="noopener nofollow">{$website_n}</a></dd>{/if}
+                </dl>
+            </div>
+        </div>
+    </aside>
+    <main id="center_col" class="page">
+    {if="$canwrite_b"}
+        {include="common/form"}
+    {/if}
+        <div id="postlist" data-type="project" data-id="{$id_n}" data-location="project" data-limit="0" data-mode="std">
+            {ignore} see explaination of attrivutes in home/postlist{/ignore}
+            {if="isset($post_n)"}
+                {$post_n}
+            {/if}
+        </div>
+    </main>
+    <aside id="right_col" class="page sticky" aria-label="{$sidebar}">
+    {if="!empty($description_n)"}
+        <div class="side-section"><div class="card">
+            <div class="title">{$description}</div>
+            <div class="biography">{$description_n}</div>
+        </div></div>
+    {/if}
+    {if="!empty($goal_n)"}
+        <div class="side-section"><div class="card">
+            <div class="title">{$goal}</div>
+            <div class="biography">{$goal_n}</div>
+        </div></div>
+    {/if}
+    {if="!empty($banners_a.120x600)"}
+        <div class="side-section"><div class="box">{$banners_a.120x600}</div></div>
+    {/if}
+    </aside>
+    <div id="showpostlist" hidden></div>
+{if="!isset($post_n)"}
+    <script>
+        $(document).ready(function() {
+            var plist = $("#postlist");
+            var num = 10;
+            var load = false;
+            var loading = N.getLangData().LOADING;
+            var divId = 'scrtxt';
+            var append = '<h3 id="'+divId+'">'+loading+'...</h3>';
+
+            $("#showpostlist").on('click',function() {
+                plist.html(loading);
+                load = false;
+                N.html.project.getPostList(num, $("#postlist").data('id'),function(data) {
+                    plist.html(data);
+                    load = true;
+                    window.fixHeights();
+                });
+            });
+            
+            $("#showpostlist").click();
+            
+            $(window).scroll(function() {
+                if($(this).scrollTop()+200 >= ( $(document).height() - $(this).height() ) )
+                {
+                    var hpid = plist.find("div[id^='post']").last().data('hpid');
+                    if(load && !$("#"+divId).length)
+                    {
+                        plist.append(append);
+                    }
+
+                    if(load)
+                    {
+                        load = false;
+                        N.html.project.getPostListBeforeHpid(num, plist.data('id'), hpid,function(data) {
+                            $("#"+divId).remove();
+                            if(data.length > 0) {
+                                plist.append(data);
+                                load = true;
+                                window.fixHeights();
+                            }
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+{else}
+    <script>
+    $(document).ready(function() {
+            $(".showcomments").click();
+    });
+    </script>
+{/if}
+</div>

@@ -1,0 +1,44 @@
+<p class="light">{$preferences_descr}</p>
+<form id="edaccfrm" class="form-grid">
+    <label for="pref-name">{$name}</label>
+    <div>
+        <input type="text" id="pref-name" name="name" value="{$name_n}" />
+    </div>
+    <label for="pref-surname">{$surname}</label>
+    <div>
+        <input type="text" id="pref-surname" name="surname" value="{$surname_n}" />
+    </div>
+    <label for="pref-email">{$email}</label>
+    <div>
+        <input type="email" id="pref-email" name="email" value="{$email_n}" />
+    </div>
+    <span class="label">{$birth_date}</span>
+    <div class="inline">
+        <select name="birth_day" aria-label="{$day}">
+            <option value="-1">{$day}</option>
+            {loop="days_a"}<option value="{$counter+1}"{if="$counter+1 == $day_n"} selected{/if}>{$counter+1}</option>{/loop}
+        </select>
+        <select name="birth_month" aria-label="{$month}">
+            <option value="-1">{$month}</option>
+            {loop="months_a"}<option value="{$counter+1}"{if="$value == $month_n"} selected{/if}>{$value}</option>{/loop}
+        </select>
+        <select name="birth_year" aria-label="{$year}">
+            <option value="-1">{$year}</option>
+            {loop="years_a"}<option value="{$value}"{if="$value == $year_n"} selected{/if}>{$value}</option>{/loop}
+        </select>
+    </div>
+    <label for="pref-timezone">{$timezone}</label>
+    <div>
+        <select id="pref-timezone" name="timezone">
+            {loop="timezones_a"}<option value="{$value}"{if="$value == $timezone_n"} selected{/if}>{$value}</option>{/loop}
+        </select>
+    </div>
+    <label for="pref-password">{$password}</label>
+    <div>
+        <input type="password" id="pref-password" name="password" autocomplete="new-password" />
+        <span class="hint">{$leave_empty_pass}</span>
+    </div>
+    <input type="hidden" name="tok" value="{$tok_n}" />
+    <span></span>
+    <div class="inline"><button type="submit">{$edit}</button><span id="res" class="small light" role="status"></span></div>
+</form>

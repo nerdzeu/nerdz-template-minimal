@@ -1,0 +1,27 @@
+<div id="main" class="wide">
+    <main id="center_col">
+        <h1 class="page-head">{$projects_list}</h1>
+        <div class="card table-card">
+            <table class="list">
+                <thead><tr>
+                    <th id="id">{$id}</th>
+                    <th id="name">{$name}</th>
+                    <th id="description">{$description}</th>
+                </tr></thead>
+                <tbody>
+            {loop="list_a"}
+                <tr>
+                    <td>{$value.id_n}</td>
+                    <td><a href="/{$value.name4link_n}">{$value.name_n}</a></td>
+                    <td>{$value.description_n}</td>
+                </tr>
+            {/loop}
+                </tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
+            <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
+        </div>
+    </main>
+</div>

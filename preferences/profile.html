@@ -1,0 +1,74 @@
+<p class="light">{$profile_descr}</p>
+<form id="edprofrm" class="form-grid">
+    <label for="pref-interests">{$interests}</label>
+    <div>
+        <textarea id="pref-interests" name="interests" rows="6">{loop="interests_a"}{$value}&#13;&#10;{/loop}</textarea>
+        <span class="hint">{$one_per_line}</span>
+    </div>
+    <label for="pref-biography">{$biography}</label>
+    <div>
+        <textarea id="pref-biography" name="biography" rows="6">{$biography_n}</textarea>
+        <span class="hint">{$biography_sub}</span>
+    </div>
+    <label for="pref-quotes">{$quotes}</label>
+    <div>
+        <textarea id="pref-quotes" name="quotes" rows="6">{loop="quotes_a"}{$value}&#13;&#10;{/loop}</textarea>
+        <span class="hint">{$one_per_line}</span>
+    </div>
+    <label for="pref-website">{$website}</label>
+    <div>
+        <input type="text" id="pref-website" name="website" value="{$website_n}" />
+    </div>
+    <label for="pref-github">{$github}</label>
+    <div>
+        <input type="text" id="pref-github" name="github" value="{$github_n}" />
+    </div>
+    <label for="pref-jabber">{$jabber}</label>
+    <div>
+        <input type="text" id="pref-jabber" name="jabber" value="{$jabber_n}" />
+    </div>
+    <label for="pref-telegram">{$telegram}</label>
+    <div>
+        <input type="text" id="pref-telegram" name="telegram" value="{$telegram_n}" />
+    </div>
+    <label for="pref-facebook">{$facebook}</label>
+    <div>
+        <input type="text" id="pref-facebook" name="facebook" value="{$facebook_n}" />
+        <span class="hint">{$insert_url}</span>
+    </div>
+    <label for="pref-twitter">{$twitter}</label>
+    <div>
+        <input type="text" id="pref-twitter" name="twitter" value="{$twitter_n}" />
+        <span class="hint">{$insert_url}</span>
+    </div>
+    <label for="pref-steam">{$steam}</label>
+    <div>
+        <input type="text" id="pref-steam" name="steam" value="{$steam_n}" />
+    </div>
+    <label for="pref-skype">{$skype}</label>
+    <div>
+        <input type="text" id="pref-skype" name="skype" value="{$skype_n}" />
+    </div>
+    <label for="pref-userscript">{$user_script} <a href="/faq.php#q19" target="_blank" rel="noopener" aria-label="FAQ">?</a></label>
+    <div>
+        <input type="text" id="pref-userscript" name="userscript" value="{$userscript_n}" />
+        <span class="hint">{$insert_url}</span>
+    </div>
+    <label for="pref-dateformat">{$date_format}</label>
+    <div>
+        <input type="text" id="pref-dateformat" name="dateformat" value="{$dateformat_n}" />
+        <span class="hint">{$date_format_descr}</span>
+    </div>
+    <span></span>
+    <label class="check"><input type="checkbox" id="pref-closed" name="closed" value="1"{if="$closedprofile_b"} checked{/if} /> {$closed_profile}</label>
+{if="$canshowwhitelist_b"}
+    <label for="pref-whitelist">{$whitelist} <a href="/faq.php#q17" target="_blank" rel="noopener" aria-label="FAQ">?</a></label>
+    <div>
+        <textarea id="pref-whitelist" name="whitelist" rows="6">{loop="whitelist_a"}{$value}&#13;&#10;{/loop}</textarea>
+        <span class="hint">{$one_per_line}</span>
+    </div>
+{/if}
+    <input type="hidden" name="tok" value="{$tok_n}" />
+    <span></span>
+    <div class="inline"><button type="submit">{$edit}</button><span id="res" class="small light" role="status"></span></div>
+</form>

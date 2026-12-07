@@ -1,0 +1,25 @@
+<div id="main" class="wide">
+    <main id="center_col">
+        <h1 class="page-head">{$banned}</h1>
+        <div class="card table-card">
+            <table class="list">
+                <thead><tr>
+                    <th id="id">{$id}</th>
+                    <th id="username">{$username}</th>
+                    <th id="motivation">{$motivation}</th>
+                    <th id="when">{$when}</th>
+                </tr></thead>
+                <tbody>
+            {loop="list_a"}
+                <tr>
+                    <td>{$value.id_n}</td>
+                    <td>{$value.username_n}</td>
+                    <td>{$value.motivation_n}</td>
+                    <td>{$value.date_n}</td>
+                </tr>
+            {/loop}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>

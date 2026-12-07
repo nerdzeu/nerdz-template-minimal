@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Generate profile/comments.html and project/comments.html (they differ only in the quote type).
+
+Hooks kept for js/default.js: the pager div is a direct child of #commentlist and
+.scroll_bottom_btn sits in span.scroll_bottom_hidden (the JS walks .parents().eq(2));
+.singlecomment > .nerdz_from > .nerdz_date holds edit/revisions/time/thumbs.
+"""
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+TPL = '''{if="$needmorebtn_b"}
+<div class="comments-nav"><a href="#" class="more_btn" data-localization="{$more_msgs}" onclick="return false;">{$more_msgs}</a><span class="scroll_bottom_hidden" style="display: none"><span class="scroll_bottom_separator"> · </span><a href="#" class="scroll_bottom_btn" data-localization="{$back_to_the_bottom}" onclick="return false;">{$back_to_the_bottom}</a></span><span class="all_comments_hidden"{if="!$needeverycommentbtn_b"} style="display: none"{/if}><span class="all_comments_separator"> · </span><a href="#" class="all_comments_btn" data-localization="{$every_comment}" onclick="return false;">{$every_comment}</a></span></div>
+{else}
+<span style="display: none" class="commentcount">{$commentcount_n}</span>
+{/if}
+{loop="list_a"}
+<div id="{$value.uid_n}" data-hcid="{$value.hcid_n}" class="singlecomment">
+    <a href="/{$value.from4link_n}" aria-label="{$value.from_n}"><img src="{$value.gravatarurl_n}&amp;s=64#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
+    <div class="nerdz_from">
+        <a href="/{$value.from4link_n}">{$value.from_n}</a>
+        <span class="nerdz_date">
+            {if="$value.caneditcomment_b"}<a class="edit comment" data-hcid="{$value.hcid_n}" data-refto="{$value.uid_n}">{$edit}</a><span class="sep">·</span>{/if}
+            <span class="revisions">{if="$value.revisions_n > 0"}<span title="{$number_of_modifications}: {$value.revisions_n}" class="oldrev comment" data-refto="{$value.uid_n}" data-revisions="{$value.revisions_n}" data-hcid="{$value.hcid_n}">&#9664;</span>{/if}</span>
+            <a href="#{$value.uid_n}" title="Permalink" data-refto="post{$value.hpid_n}@S@" id="nd{$value.uid_n}{$value.hcid_n}">{$value.date_n} {$value.time_n}</a>
+            <span class="thumbs">
+                <span class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>
+                <span class="nerdz_thumbs comment" data-refto="{$value.hcid_n}">
+                    <a class='vote up{if="$value.uthumb_n == 1"} voted{/if}' title="+1">&#9650;</a>
+                    <a class='vote down{if="$value.uthumb_n ==-1"} voted{/if}' title="-1">&#9660;</a>
+                </span>
+            </span>
+            {if="$value.canshowlock_b"}{if="$value.lock_b"}<img class="imglocked" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/lock.svg" alt="{$recv_notify}" title="{$recv_notify}" width="24" height="24" />{else}<img class="imgunlocked" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/unlock.svg" alt="{$not_recv_notify}" title="{$not_recv_notify}" width="24" height="24" />{/if}{/if}
+            <img src="images/quote.svg" alt="quote" title="quote" class="qu_ico" data-hcid="{$value.hcid_n}" data-type="@QTYPE@" data-refto="commentto{$value.hpid_n}@S@" width="24" height="24" />
+            {if="$value.canremove_b"}<a class="delcomment" data-hcid="{$value.hcid_n}" data-refto="{$value.uid_n}" title="{$remove}">✕</a>{/if}
+        </span>
+    </div>
+    <div class="nerdz_comments">{$value.message_n}</div>
+    <script>$("#nd{$value.uid_n}{$value.hcid_n}").attr("href",(typeof(lnk{$hpid_n}@S@)=="undefined"?document.location.pathname:lnk{$hpid_n}@S@)+"#{$value.uid_n}");</script>
+</div>
+{/loop}
+{if="$showform_b"}
+@FORM@
+{/if}
+'''
+
+FORM = '''<div class="comment-form">
+    <a href="/{$currentuserprofile_n}" aria-label="{$currentusername_n}"><img src="{$currentusergravatar_n}&amp;s=64#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
+    <form class="frmcomment" data-hpid="{$hpid_n}">
+        <textarea id="commentto{$hpid_n}@S@" name="message" placeholder="{$nerdz_it}…" aria-label="{$comments}"></textarea>
+        <div class="form-actions">
+            <a class="linkbtn" href="/bbcode.php" target="_blank" rel="noopener">BBCode</a>
+            <span class="spacer"></span>
+            <button type="button" class="preview" data-refto="#commentto{$hpid_n}@S@">{$preview}</button>
+            <input type="submit" value="{$nerdz_it}" />
+        </div>
+        <div class="error"></div>
+    </form>
+</div>'''
+
+# (directory, quote type, id suffix): project posts carry a "p" suffix on per-post ids,
+# because profile and project posts are numbered separately (see gen-posts.py)
+for d, q, suffix in (('profile', 'u', ''), ('project', 'p', 'p')):
+    with open(os.path.join(ROOT, d, 'comments.html'), 'w') as f:
+        f.write(TPL.replace('@FORM@', FORM).replace('@QTYPE@', q).replace('@S@', suffix))
+    print('wrote', d + '/comments.html')

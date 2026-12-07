@@ -1,0 +1,60 @@
+<div id="main" class="split register">
+    <aside id="left_col" aria-label="NERDZ">
+        {if="!empty($presentation_n)"}
+        <div class="prose intro">
+            <h1>NERDZ</h1>
+            <p>{$presentation_n}</p>
+        </div>
+        {/if}
+    </aside>
+    <main id="center_col">
+        <div class="card">
+            <h2>{$register}</h2>
+            <form id="regfrm" class="form-grid">
+                <label for="reg-username">{$username}</label>
+                <input type="text" id="reg-username" name="username" autocomplete="username" required />
+                <label for="reg-name">{$name}</label>
+                <input type="text" id="reg-name" name="name" autocomplete="given-name" required />
+                <label for="reg-surname">{$surname}</label>
+                <input type="text" id="reg-surname" name="surname" autocomplete="family-name" required />
+                <label for="reg-email">{$email}</label>
+                <input type="email" id="reg-email" name="email" autocomplete="email" required />
+                <label for="reg-password">{$password}</label>
+                <input type="password" id="reg-password" name="password" autocomplete="new-password" required />
+                <span class="label">{$birth_date}</span>
+                <div class="inline">
+                    <select name="birth_day" aria-label="{$day}">
+                        <option value="-1">{$day}</option>
+                        {loop="days_a"}<option value="{$value}">{$value}</option>{/loop}
+                    </select>
+                    <select name="birth_month" aria-label="{$month}">
+                        <option value="-1">{$month}</option>
+                        {loop="months_a"}<option value="{$value}">{$value}</option>{/loop}
+                    </select>
+                    <select name="birth_year" aria-label="{$year}">
+                        <option value="-1">{$year}</option>
+                        {loop="years_a"}<option value="{$value}">{$value}</option>{/loop}
+                    </select>
+                </div>
+                <label for="reg-timezone">{$timezone}</label>
+                <select id="reg-timezone" name="timezone" class="wide">
+                {loop="timezones_a"}<option value="{$value}">{$value}</option>{/loop}
+                </select>
+                <label for="cptxt">{$captcha}</label>
+                <div>
+                    <div class="captcha-row">
+                        <img src="{$captchaurl_n}#" alt="captcha" id="captcha" title="captcha" width="90" height="30" />
+                        <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+                    </div>
+                    <input type="text" id="cptxt" name="captcha" autocomplete="off" required />
+                </div>
+                <span></span>
+                <div><input type="submit" value="{$register}" /></div>
+                <div class="full">
+                    <div class="error" id="error"></div>
+                    <div id="done" class="ok"></div>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,26 @@
+<form id="themesfrm" class="form-grid">
+    <label for="themes-select">{$themes} {if="$mobile_b"}(mobile){else}(desktop){/if}</label>
+    <div class="inline">
+        <select name="theme" id="themes-select">
+        {loop="themes_a"}
+            <option value="{$value.tplno_n}" {if="$value.tplno_n == $mytplno_n"} selected {/if}>{$value.tplname_n}</option>
+        {/loop}
+        </select>
+        <input type="submit" value="{$edit}" />
+    </div>
+    <input type="hidden" name="tok" value="{$tok_n}" />
+    <p class="full small light">{$themes_descr}</p>
+</form>
+<hr />
+<div class="form-grid">
+    <label for="minimal-scheme">{$appearance}</label>
+    <div class="inline">
+        <select id="minimal-scheme" data-tok="{$tok_n}">
+            <option value="auto">{$appearance_auto}</option>
+            <option value="light">{$appearance_light}</option>
+            <option value="dark">{$appearance_dark}</option>
+        </select>
+        <span id="minimal-scheme-res" class="small light"></span>
+    </div>
+</div>
+<script>$("#minimal-scheme").val(NerdzMinimal.getScheme());</script>

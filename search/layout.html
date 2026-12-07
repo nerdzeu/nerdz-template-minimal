@@ -1,0 +1,29 @@
+<div id="main">
+    <aside id="left_col" class="drawer sticky" aria-label="{$menu}">
+        {if="!empty($newest_a)"}
+        <div class="title">{$newest_trends}</div>
+        <ul class="trends">
+        {loop="newest_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
+        </ul>
+        {/if}
+        {if="!empty($popular_a)"}
+        <div class="title">{$most_popular_trends}</div>
+        <ul class="trends">
+        {loop="popular_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
+        </ul>
+        {/if}
+    </aside>
+    <main id="center_col">
+        <div class="page-head">
+            <h1>{if="!empty($to_n) && !empty($to4link_n)"}{if="$type_n != 'tag'"}<a href="/{$to4link_n}">{$to_n}</a> → {/if}{/if}{$results_for}: <span id="searchterm">{$searchterm_n}</span></h1>
+        </div>
+        <div id="postlist" data-mode="search" data-location="search" data-type="search">
+            {$loading}...
+        </div>
+    </main>
+    <aside id="right_col" class="page aside-secondary" aria-label="{$sidebar}">
+        {if="!empty($banners_a.120x600)"}
+        <div class="box">{$banners_a.120x600}</div>
+        {/if}
+    </aside>
+</div>

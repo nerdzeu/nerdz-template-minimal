@@ -1,0 +1,29 @@
+<div id="main" class="wide">
+    <main id="center_col" data-type="{if="$project_b"}project{else}profile{/if}">
+        <h1 class="page-head">{$bookmarks}</h1>
+        <div class="card table-card">
+            <table class="list">
+                <thead><tr>
+                    <th>{$url}</th>
+                    <th id="preview">{$preview}</th>
+                    <th id="time">{$when}</th>
+                    <th></th>
+                </tr></thead>
+                <tbody>
+            {loop="list_a"}
+                <tr id="tr{$key}">
+                    <td><a href="{$value.link_n}">{$value.name_n}&nbsp;[{$value.pid_n}]</a></td>
+                    <td><div class="nerdz_message small">{$value.preview_n}</div></td>
+                    <td class="small light">{$value.date_n}</td>
+                    <td><img class="unbookmark" data-hpid="{$value.hpid_n}" src="images/unbookmark.svg" alt="Unbookmark" title="Unbookmark" width="24" height="24" data-refto="tr{$key}" /></td>
+                </tr>
+            {/loop}
+                </tbody>
+            </table>
+        </div>
+        <div class="pager">
+            <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
+            <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
+        </div>
+    </main>
+</div>

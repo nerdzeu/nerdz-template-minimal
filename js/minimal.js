@@ -1,0 +1,199 @@
+/*
+ * NERDZ Minimal - template behaviour that the shared JS (default.js & co.) does not cover:
+ * colour scheme, mobile toggles, counter badges, login form, tabs and PM bubbles.
+ */
+(function() {
+    "use strict";
+
+    var SCHEMES = ["auto", "light", "dark"];
+    var STORE_KEY = "minimal-scheme";
+
+    // Apply the stored scheme as early as possible (this file is loaded in <head>) to avoid a flash.
+    function applyScheme(scheme) {
+        if (SCHEMES.indexOf(scheme) === -1) {
+            scheme = "auto";
+        }
+        if (scheme === "auto") {
+            document.documentElement.removeAttribute("data-theme");
+        } else {
+            document.documentElement.setAttribute("data-theme", scheme);
+        }
+        try {
+            localStorage.setItem(STORE_KEY, scheme);
+        } catch (ignore) {
+            // storage can be disabled: the scheme simply won't persist locally
+        }
+        return scheme;
+    }
+
+    try {
+        applyScheme(localStorage.getItem(STORE_KEY) || "auto");
+    } catch (ignore) {
+        // see above
+    }
+
+    window.NerdzMinimal = {
+        schemes: SCHEMES,
+        applyScheme: applyScheme,
+        getScheme: function() {
+            return document.documentElement.getAttribute("data-theme") || "auto";
+        }
+    };
+
+    $(function() {
+        var $html = $(document.documentElement),
+            $body = $(document.body),
+            $header = $("#site_title");
+
+        // The server-side value (Settings > Themes) wins over the local copy.
+        var vars = typeof N !== "undefined" && N.tplVars ? N.tplVars : null;
+        if (vars && vars.scheme) {
+            applyScheme(vars.scheme);
+        }
+
+        /* ---- mobile toggles ---- */
+        var $drawer = $("#left_col.drawer");
+        var $menuToggle = $(".menu-toggle");
+        if (!$drawer.length) {
+            $menuToggle.remove();
+        }
+
+        function setOpen($btn, $target, cls, open) {
+            $target.toggleClass(cls, open);
+            $btn.attr("aria-expanded", open ? "true" : "false");
+        }
+
+        function closeDrawer() {
+            setOpen($menuToggle, $body, "drawer-open", false);
+        }
+
+        $menuToggle.on("click", function(e) {
+            e.stopPropagation();
+            setOpen($menuToggle, $body, "drawer-open", !$body.hasClass("drawer-open"));
+        });
+
+        // tap outside the drawer, or follow a link inside it, closes it
+        $(document).on("click", function(e) {
+            if ($body.hasClass("drawer-open") && !$(e.target).closest("#left_col").length) {
+                closeDrawer();
+            }
+        });
+        $drawer.on("click", "a[href]:not([href='#'])", closeDrawer);
+        $drawer.on("click", ".selectlang, #profilePostList", closeDrawer);
+
+        $(".search-toggle").on("click", function() {
+            var open = !$header.hasClass("search-open");
+            setOpen($(this), $header, "search-open", open);
+            if (open) {
+                $header.find(".topbar-search input").trigger("focus");
+            }
+        });
+
+        $(".login-toggle").on("click", function() {
+            var open = !$header.hasClass("login-panel-open");
+            setOpen($(this), $header, "login-panel-open", open);
+            if (open) {
+                $("#loginfrm input[name=username]").trigger("focus");
+            }
+        });
+
+        $(document).on("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeDrawer();
+                $header.removeClass("search-open login-panel-open");
+                $("#notify_list").remove();
+            }
+        });
+
+        /* ---- counters: hide the badge when there is nothing new ---- */
+        $("#pmcounter, #notifycounter").each(function() {
+            var el = this;
+            var sync = function() {
+                var n = parseInt($.trim(el.textContent), 10);
+                el.setAttribute("data-count", isNaN(n) ? "0" : String(n));
+            };
+            sync();
+            new MutationObserver(sync).observe(el, { childList: true, characterData: true, subtree: true });
+        });
+
+        // the bell icon opens the notification list too (default.js listens on #notifycounter)
+        $(".notifybtn").on("click", function(e) {
+            if (!$(e.target).closest("#notifycounter").length) {
+                $("#notifycounter").trigger("click");
+            }
+        });
+
+        // close the notification list when clicking elsewhere
+        $(document).on("click", function(e) {
+            if ($("#notify_list").length && !$(e.target).closest("#notify_list, .notifybtn").length) {
+                $("#notify_list").remove();
+            }
+        });
+
+        /* ---- login (delegated: the form is re-rendered on errors) ---- */
+        $(document).on("submit", "#loginfrm", function(event) {
+            event.preventDefault();
+            var $form = $(this), t = $("#title_right"), tmp = t.html();
+            N.json.login($form.serialize() + "&query_string=" + encodeURIComponent($form.data("querystring") || ""), function(r) {
+                if (r.status === "ok") {
+                    t.html($("<h2>").text(r.message));
+                    setTimeout(function() {
+                        if (typeof r.redirect === "undefined") {
+                            document.location.reload();
+                        } else {
+                            document.location.href = r.redirect + window.location.search;
+                        }
+                    }, 1500);
+                } else {
+                    t.html($("<h2 class='error'>").text(r.message));
+                    setTimeout(function() {
+                        t.html(tmp);
+                    }, 1500);
+                }
+            });
+        });
+
+        /* ---- profile/project: "about" toggle on small screens ---- */
+        $(".extra-toggle").on("click", function() {
+            var $main = $("#main");
+            $main.toggleClass("show-extra");
+            $(this).attr("aria-expanded", $main.hasClass("show-extra") ? "true" : "false");
+        });
+
+        /* ---- tab bars: highlight the selected tab ---- */
+        $(".tabs").on("click", "> [id]", function() {
+            $(this).addClass("active").siblings().removeClass("active");
+        });
+
+        /* ---- PM: align my own messages to the right ---- */
+        var me = $header.data("me");
+        if (me) {
+            var markMine = function(root) {
+                $(root).find("div[id^='pm']").each(function() {
+                    var from = $.trim($(this).find(".nerdz_from a").first().text());
+                    $(this).toggleClass("mine", from === String(me));
+                });
+            };
+            var content = document.getElementById("content");
+            if (content) {
+                new MutationObserver(function() {
+                    markMine(content);
+                }).observe(content, { childList: true, subtree: true });
+            }
+        }
+
+        /* ---- appearance picker (Settings > Themes) ---- */
+        $(document).on("change", "#minimal-scheme", function() {
+            var scheme = applyScheme($(this).val()), $res = $("#minimal-scheme-res");
+            if (!N.isLoggedIn()) {
+                return;
+            }
+            $res.text("…");
+            N.json.setTemplateVars({ vars: { scheme: scheme }, tok: $(this).data("tok") }, function(d) {
+                $res.text(d && d.message ? d.message : "");
+            });
+        });
+
+        $html.addClass("js");
+    });
+}());

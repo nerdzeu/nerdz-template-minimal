@@ -1,0 +1,12 @@
+<div class="page-head">
+    <p class="light">{$projects_descr}</p>
+    <a class="button" href="/project.php">{$create}</a>
+</div>
+<div id="cont">
+    <div class="title">{$project_list}</div>
+    <ul class="item-list">
+    {loop="myprojects_a"}
+        <li><a href="/{$value.name4link_n}">{$value.name_n}</a><button type="button" class="manageproject" data-id="{$value.id_n}">{$manage}</button></li>
+    {/loop}
+    </ul>
+</div>

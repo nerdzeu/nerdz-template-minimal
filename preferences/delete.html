@@ -1,0 +1,18 @@
+<p class="light">{$delete_descr}</p>
+<form id="delfrm" class="form-grid">
+    <label for="frmdelcpt">{$captcha}</label>
+    <div>
+        <div class="captcha-row">
+            <img alt="captcha" id="captcha" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#" width="90" height="30" />
+            <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+        </div>
+        <input type="text" id="frmdelcpt" name="captcha" autocomplete="off" required />
+    </div>
+    <label for="motivation">{$motivation} ({$optional})</label>
+    <div>
+        <textarea id="motivation" name="motivation" rows="3"></textarea>
+        <span class="hint">{$message_public}</span>
+    </div>
+    <span></span>
+    <div class="inline"><button type="submit" class="danger">{$delete}</button><span id="res" class="small light" role="status"></span></div>
+</form>

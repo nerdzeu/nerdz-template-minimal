@@ -1,0 +1,44 @@
+<div id="post{$hpid_n}" data-hpid="{$hpid_n}" data-type="profile">
+    <script>var lnk{$hpid_n} = "/{$to4link_n}{$pid_n}";</script>
+    <div class="nerdz_from">
+        <a href="/{$from4link_n}">{$from_n}</a>{if="$fromid_n != $toid_n"}<span class="arrow">→</span><a href="/{$to4link_n}">{$to_n}</a>{/if}
+        <div class="nerdz_date">
+            <span class="revisions">{if="$revisions_n > 0"}<span title="{$number_of_modifications}: {$revisions_n}" class="oldrev" data-refto="post{$hpid_n}" data-revisions="{$revisions_n}" data-hpid="{$hpid_n}">&#9664;</span>{/if}</span>
+            <time>{if="date('dmy',time()) != date('dmy', intval($timestamp_n))"}{$date_n}{else}{$time_n}{/if}</time>
+            <span class="thumbs">
+                <span class="sep">·</span>
+                <span class='thumbs-counter{if="$thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$thumbs_n > 0"}+{/if}{$thumbs_n}</span>
+                <span class="nerdz_thumbs" data-refto="{$hpid_n}">
+                    <a class='vote up{if="$uthumb_n == 1"} voted{/if}' title="+1">&#9650;</a>
+                    <a class='vote down{if="$uthumb_n ==-1"} voted{/if}' title="-1">&#9660;</a>
+                </span>
+            </span>
+            {if="$language_n != $mylang_n"}<img src="{$flagdir_n}{$language_n}.png#" alt="{$language_n}" title="{$language_n}" width="18" height="12" />{/if}
+            <span class="{if="$canremovepost_b || $caneditpost_b || $canclosepost_b"}pid{/if}"><a href="/{$to4link_n}{$pid_n}" class="post_link"{if="$closed_b"} style="color:var(--bad)" title="{$closed_post}"{/if}>#{$pid_n}</a></span>
+        </div>
+    </div>
+    <div class="{if="$news_b"}news{else}nerdz_message{/if}">
+        <div>
+            {if="$canremovepost_b || $caneditpost_b || $canclosepost_b"}<div class="postmenu">
+            <ul class="topnav">
+                <li>
+                <a href="#" class="downarrow topright" aria-label="menu"></a>
+                <ul class="subnav">
+                    {if="$canremovepost_b"}<li><a class="delpost" data-hpid="{$hpid_n}" data-refto="post{$hpid_n}"><span class="rightarrow"></span>{$remove}</a></li>{/if}
+                    {if="$caneditpost_b"}<li><a class="edit" data-hpid="{$hpid_n}" data-refto="post{$hpid_n}"><span class="rightarrow"></span>{$edit}</a></li>{/if}
+                    {if="$canclosepost_b"}<li><a class="{if="$closed_b"}open{else}close{/if}" data-hpid="{$hpid_n}" data-refto="post{$hpid_n} .pid"><span class="rightarrow"></span>{if="$closed_b"}{$open}{else}{$close}{/if}</a></li>{/if}
+                </ul>
+                </li>
+            </ul>
+            </div>{/if}
+            {$message_n}
+        </div>
+        <div class="post-actions">
+            <a class="showcomments" data-hpid="{$hpid_n}" data-refto="commentlist{$hpid_n}">{$comments} ({$postcomments_n})</a>
+            {if="$canshowlock_b"}{if="$lock_b"}<img class="imglocked" data-hpid="{$hpid_n}" src="images/lock.svg" alt="{$recv_notify}" title="{$recv_notify}" width="30" height="30" />{else}<img class="imgunlocked" data-hpid="{$hpid_n}" src="images/unlock.svg" alt="{$not_recv_notify}" title="{$not_recv_notify}" width="30" height="30" />{/if}{/if}
+            {if="$canshowlurk_b"}{if="$lurk_b"}<img class="unlurk" data-hpid="{$hpid_n}" src="images/unlurk.svg" alt="Unlurk" title="Unlurk" width="30" height="30" />{else}<img class="lurk" data-hpid="{$hpid_n}" src="images/lurk.svg" alt="Lurk" title="Lurk" width="30" height="30" />{/if}{/if}
+            {if="$canshowbookmark_b"}{if="$bookmark_b"}<img class="unbookmark" data-hpid="{$hpid_n}" src="images/unbookmark.svg" alt="Unbookmark" title="Unbookmark" width="30" height="30" />{else}<img class="bookmark" data-hpid="{$hpid_n}" src="images/bookmark.svg" alt="Bookmark" title="Bookmark" width="30" height="30" />{/if}{/if}
+        </div>
+    </div>
+    <div id="commentlist{$hpid_n}"></div>
+</div>

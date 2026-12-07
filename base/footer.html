@@ -1,0 +1,15 @@
+<footer id="footer_main">
+    <div class="footer-inner">
+        <span>NERDZ</span>
+        <a href="/information.php">{$about_nerdz}</a>
+        <a href="/stats.php">{$stats}</a>
+        <a href="/faq.php">F.A.Q.</a>
+        <a href="/terms.php">{$terms}</a>
+        <span class="spacer"></span>
+        {if="$logged_b"}
+        <a href="/NERDZilla:">{$bug_title}</a>
+        {else}
+        <a href="/">{$register}</a>
+        {/if}
+    </div>
+</footer>

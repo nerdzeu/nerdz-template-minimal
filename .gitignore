@@ -1,0 +1,5 @@
+*.cssmin.css
+*.jsmin.js
+node_modules/
+.ci-out/
+.lighthouseci/

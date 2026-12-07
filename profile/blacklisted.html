@@ -1,0 +1,22 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <div class="profile-actions">
+            {if="$canifollow_b"}
+                <button type="button" id="follow" data-id="{$id_n}">{$follow}</button>
+            {else}
+                <button type="button" id="unfollow" data-id="{$id_n}">{$unfollow}</button>
+            {/if}
+            {if="$caniblacklist_b"}
+                <button type="button" id="blacklist" data-id="{$id_n}">Blacklist</button>
+            {else}
+                <button type="button" id="unblacklist" data-id="{$id_n}">Unblacklist</button>
+            {/if}
+            </div>
+            <h2 class="center-text">Blacklisted!</h2>
+            <div class="title">Motivation</div>
+            <div id="postlist" class="nerdz_message">{$motivation_n}</div>
+            {if="!empty($banners_a.468x60)"}<div>{$banners_a.468x60}</div>{/if}
+        </div>
+    </main>
+</div>
