@@ -2342,3 +2342,8 @@ button.danger, button[type="submit"].danger {
 #content .page-head p {
     margin: 0;
 }
+
+/* MathJax's "Loading [MathJax]/..." progress box (the core loads MathJax on every page) */
+#MathJax_Message {
+    display: none;
+}

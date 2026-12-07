@@ -960,16 +960,23 @@ $(document).ready(function() {
                 "</div></form>";
         };
 
+        var isComment = type == "hcid";
         N.json[getParentPostType($(this))][getF](getObj, function(d) {
-            var fid = refto.data("id") + "editform";
-            refto.html(form(fid, id, d.message, $(".preview").html(), type));
+            var fid = (isComment ? "c" + id : refto.data("id")) + "editform";
+            // a comment keeps its author and toolbar: only its text becomes the form
+            (isComment ? refto.children(".nerdz_comments") : refto).html(form(fid, id, d.message, $(".preview").html(), type));
             $("#" + fid).on("submit", function(e) {
                 e.preventDefault();
                 var me = $(this);
                 N.json[getParentPostType(me)][editF]($.extend(editObj, {
                     message: $(this).children("textarea").val()
                 }), function(d) {
-                    if (d.status == "ok") {
+                    if (d.status == "ok" && isComment) {
+                        // the server sends the whole comment again: swap it in, without the counter that comes with it
+                        N.html[getParentPostType(me)][getF](getObj, function(o) {
+                            refto.replaceWith($($.parseHTML(o, document, true)).not("span.commentcount"));
+                        });
+                    } else if (d.status == "ok") {
                         refto.slideToggle("slow");
                         N.html[getParentPostType(me)][getF](getObj, function(o) {
                             refto.html(o);
