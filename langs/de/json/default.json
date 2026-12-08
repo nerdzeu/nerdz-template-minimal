@@ -7,5 +7,15 @@
     "APPEARANCE_LIGHT": "Hell",
     "APPEARANCE_DARK": "Dunkel",
     "SIDEBAR": "Seitenleiste",
-    "ABOUT_NERDZ": "Über NERDZ"
+    "ABOUT_NERDZ": "Über NERDZ",
+    "BROWSER_NOTIFICATIONS": "Browser-Benachrichtigungen",
+    "BROWSER_NOTIFICATIONS_HINT": "Zeigt eine Systembenachrichtigung für neue Benachrichtigungen und private Nachrichten, während NERDZ in einem Hintergrund-Tab ist. Gilt nur für diesen Browser.",
+    "BROWSER_NOTIFICATIONS_DENIED": "Blockiert: Erlaube Benachrichtigungen für diese Seite in den Browser-Einstellungen.",
+    "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Dieser Browser unterstützt keine Benachrichtigungen.",
+    "NEW_NOTIFICATIONS_COUNT": "Neue Benachrichtigungen: %d",
+    "NEW_PMS_COUNT": "Neue private Nachrichten: %d",
+    "CREATE_PROJECT": "Ein Projekt erstellen",
+    "BROWSER_NOTIFICATIONS_ASK": "Möchtest du eine Browser-Benachrichtigung erhalten, wenn du neue Benachrichtigungen oder private Nachrichten hast?",
+    "BROWSER_NOTIFICATIONS_ENABLE": "Aktivieren",
+    "BROWSER_NOTIFICATIONS_LATER": "Nicht jetzt"
 }

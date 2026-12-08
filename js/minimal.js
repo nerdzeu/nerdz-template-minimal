@@ -41,9 +41,155 @@
         setScheme(DEFAULT_SCHEME);
     }
 
+    /* ---- browser notifications: on when the browser allows them, unless turned off here ---- */
+    var NOTIFY_KEY = "minimal-desktop-notify"; // "1" on, "0" off or "not now", unset: never asked
+
+    function desktopNotifySupported() {
+        // Chrome on Android shows notifications only from a service worker
+        return "Notification" in window && !/Android/i.test(navigator.userAgent);
+    }
+
+    function desktopNotifyChoice() {
+        try {
+            return localStorage.getItem(NOTIFY_KEY);
+        } catch (ignore) {
+            return null;
+        }
+    }
+
+    function desktopNotifyOn() {
+        return desktopNotifySupported() && Notification.permission === "granted" && desktopNotifyChoice() !== "0";
+    }
+
+    // Ask the browser (only from a click: Firefox and Safari refuse otherwise) and remember the outcome.
+    function requestDesktopNotify(then) {
+        var done = function(permission) {
+            setDesktopNotify(permission === "granted");
+            then(permission);
+        };
+        // older Safari only takes a callback, the others return a promise
+        var p = Notification.requestPermission(done);
+        if (p && typeof p.then === "function") {
+            p.then(done);
+        }
+    }
+
+    // Invite to turn them on, once: a small box at the bottom, after the cookie notice is gone.
+    function inviteDesktopNotify() {
+        var $header = $("#site_title");
+        if (!desktopNotifySupported() || Notification.permission !== "default" || desktopNotifyChoice() !== null ||
+            !$header.data("notify-ask") || $("#cookieChoiceInfo").length) {
+            return;
+        }
+        var $box = $("<div>", { id: "notify-invite", role: "region", "aria-label": $header.data("notify-ask") })
+            .append($("<p>").text($header.data("notify-ask")))
+            .append($("<div>", { "class": "notify-invite-actions" })
+                .append($("<button>", { type: "button", "class": "btn btn-primary notify-invite-yes" }).text($header.data("notify-enable")))
+                .append($("<button>", { type: "button", "class": "btn notify-invite-no" }).text($header.data("notify-later"))));
+        $box.on("click", ".notify-invite-yes", function() {
+            $box.remove();
+            requestDesktopNotify(function() {});
+        }).on("click", ".notify-invite-no", function() {
+            $box.remove();
+            setDesktopNotify(false);
+        });
+        $("body").append($box);
+    }
+
+    function setDesktopNotify(on) {
+        try {
+            localStorage.setItem(NOTIFY_KEY, on ? "1" : "0");
+        } catch (ignore) {
+            // storage disabled: the choice can't be remembered
+        }
+    }
+
+    // Settings > Themes: the checkbox asks for the permission (it needs a user gesture).
+    function initDesktopNotifyToggle() {
+        var $box = $("#minimal-desktop-notify"), $res = $("#minimal-desktop-notify-res");
+        var say = function(key) {
+            $res.text(key ? $res.data(key) : "").prop("hidden", !key);
+        };
+        if (!desktopNotifySupported()) {
+            $box.prop("disabled", true);
+            say("unsupported");
+            return;
+        }
+        $box.prop("checked", desktopNotifyOn());
+        say(Notification.permission === "denied" ? "denied" : null);
+        $box.off("change.minimal").on("change.minimal", function() {
+            if (!this.checked) {
+                setDesktopNotify(false);
+                say(null);
+                return;
+            }
+            requestDesktopNotify(function(permission) {
+                $box.prop("checked", permission === "granted");
+                say(permission === "denied" ? "denied" : null);
+            });
+        });
+    }
+
+    // Show a system notification when a counter grows while the user is elsewhere.
+    function watchCounters() {
+        // the core triggers nerdz:<kind> also for the first poll (0 -> current count):
+        // only the changes after it are new
+        var ready = { notification: false, pm: false };
+        $(document).ajaxComplete(function(e, xhr, settings) {
+            if (/\/pages\/pm\/notify\.json\.php/.test(settings.url)) {
+                ready.pm = true;
+            } else if (/\/pages\/profile\/notify\.json\.php/.test(settings.url)) {
+                ready.notification = true;
+            }
+        });
+        $(document).on("nerdz:notification.minimal nerdz:pm.minimal", function(e, counter, prev) {
+            var kind = e.type === "nerdz:pm" ? "pm" : "notification";
+            if (counter < prev) {
+                try {
+                    localStorage.removeItem("minimal-notified-" + kind);
+                } catch (ignore) {
+                    // no storage: nothing to forget
+                }
+            }
+            // "away": another tab, or another window in front of this one
+            var away = document.hidden || !document.hasFocus();
+            if (!ready[kind] || !(counter > prev) || !away || !desktopNotifyOn()) {
+                return;
+            }
+            // several open tabs see the same new count: the first one to see it notifies
+            var shownKey = "minimal-notified-" + kind;
+            try {
+                if (localStorage.getItem(shownKey) === String(counter)) {
+                    return;
+                }
+                localStorage.setItem(shownKey, String(counter));
+            } catch (ignore) {
+                // no storage: each tab notifies
+            }
+            var text = String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter);
+            try {
+                // the tag collapses the notifications of several open tabs into one; without
+                // renotify, Chrome replaces one still in the tray silently, with no popup
+                var n = new Notification("NERDZ", { body: text, tag: "nerdz-" + kind, renotify: true, icon: $("link[rel=image_src]").attr("href") });
+                n.onclick = function() {
+                    window.focus();
+                    n.close();
+                    if (kind === "pm") {
+                        window.location.href = "/pm.php";
+                    } else {
+                        $("#notifycounter").trigger("click");
+                    }
+                };
+            } catch (ignore) {
+                // the browser refused to show it: nothing else to do
+            }
+        });
+    }
+
     window.NerdzMinimal = {
         schemes: SCHEMES,
         applyScheme: applyScheme,
+        initDesktopNotifyToggle: initDesktopNotifyToggle,
         getScheme: function() {
             return document.documentElement.getAttribute("data-theme") || "auto";
         }
@@ -202,6 +348,15 @@
                 $res.html(d && d.message ? d.message : "");
             });
         });
+
+        if (typeof N !== "undefined" && N.isLoggedIn()) {
+            watchCounters();
+            inviteDesktopNotify();
+            // the invitation waits for the cookie notice to be dismissed
+            $(document).on("click", "#cookieChoiceDismiss", function() {
+                setTimeout(inviteDesktopNotify, 0);
+            });
+        }
 
         $html.addClass("js");
     });

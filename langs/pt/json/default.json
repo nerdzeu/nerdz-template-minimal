@@ -7,5 +7,15 @@
     "APPEARANCE_LIGHT": "Claro",
     "APPEARANCE_DARK": "Escuro",
     "SIDEBAR": "Barra lateral",
-    "ABOUT_NERDZ": "Sobre o NERDZ"
+    "ABOUT_NERDZ": "Sobre o NERDZ",
+    "BROWSER_NOTIFICATIONS": "Notificações do navegador",
+    "BROWSER_NOTIFICATIONS_HINT": "Mostra uma notificação do sistema para novas notificações e mensagens privadas enquanto o NERDZ está numa aba em segundo plano. Vale apenas para este navegador.",
+    "BROWSER_NOTIFICATIONS_DENIED": "Bloqueadas: permita notificações para este site nas configurações do navegador.",
+    "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Este navegador não suporta notificações.",
+    "NEW_NOTIFICATIONS_COUNT": "Novas notificações: %d",
+    "NEW_PMS_COUNT": "Novas mensagens privadas: %d",
+    "CREATE_PROJECT": "Criar um projeto",
+    "BROWSER_NOTIFICATIONS_ASK": "Receber uma notificação do navegador quando tiver novas notificações ou mensagens privadas?",
+    "BROWSER_NOTIFICATIONS_ENABLE": "Ativar",
+    "BROWSER_NOTIFICATIONS_LATER": "Agora não"
 }

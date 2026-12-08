@@ -1,7 +1,7 @@
 <div id="post{$hpid_n}" data-hpid="{$hpid_n}" data-type="profile">
     <script>var lnk{$hpid_n} = "/{$to4link_n}{$pid_n}";</script>
     <div class="nerdz_from">
-        <a href="/{$from4link_n}">{$from_n}</a>{if="$fromid_n != $toid_n"}<span class="arrow">→</span><a href="/{$to4link_n}">{$to_n}</a>{/if}
+        <a href="/{$from4link_n}" class="post-avatar" tabindex="-1" aria-hidden="true"><img src="{$fromgravatarurl_n}&amp;s=64#" alt="" class="avatar" width="32" height="32" loading="lazy" /></a><a href="/{$from4link_n}">{$from_n}</a>{if="$fromid_n != $toid_n"}<span class="arrow">→</span><a href="/{$to4link_n}">{$to_n}</a>{/if}
         <div class="nerdz_date">
             <span class="revisions">{if="$revisions_n > 0"}<span title="{$number_of_modifications}: {$revisions_n}" class="oldrev" data-refto="post{$hpid_n}" data-revisions="{$revisions_n}" data-hpid="{$hpid_n}">&#9664;</span>{/if}</span>
             <time>{if="date('dmy',time()) != date('dmy', intval($timestamp_n))"}{$date_n}{else}{$time_n}{/if}</time>
