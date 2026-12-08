@@ -44,7 +44,7 @@
                     <dd>{$comments} <span class="{if="$karmacomments_n > 0"}karma-pos{elseif="$karmacomments_n < 0"}karma-neg{/if}">{$karmacomments_n}</span> · Post <span class="{if="$karmaposts_n > 0"}karma-pos{elseif="$karmaposts_n < 0"}karma-neg{/if}">{$karmaposts_n}</span></dd>
                     <dt>{$comments}</dt><dd>{$totalcomments_n}</dd>
                     <dt>{$id}</dt><dd>{$id_n}</dd>
-                    <dt>5tUp1d stUfF!1</dt><dd>{$stupidstuffnow_n} - {$stupidstuffless_n} ⇒ {$stupidstuffnext_n}</dd>
+                    <dt>{$rank}</dt><dd>{$rank_n}{if="$rankprogress_n"} <span class="muted">· {$rankprogress_n}</span>{/if}</dd>
                     <dt>Template</dt><dd>{$template_n}</dd>
                     <dt>Browser</dt><dd>{$useragent_a.name} {$useragent_a.version}</dd>
                     <dt>Platform</dt><dd>{$useragent_a.platform} {$useragent_a.platver}</dd>

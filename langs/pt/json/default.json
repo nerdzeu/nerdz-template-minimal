@@ -1,6 +1,7 @@
 {
     "MENU": "Menu",
     "NOTIFICATIONS": "Notificações",
+    "NO_NOTIFICATIONS": "Nenhuma notificação ainda",
     "APPEARANCE": "Aparência",
     "APPEARANCE_AUTO": "Automático (sistema)",
     "APPEARANCE_LIGHT": "Claro",

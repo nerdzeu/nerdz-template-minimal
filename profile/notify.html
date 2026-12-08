@@ -1,3 +1,6 @@
+{if="empty($list_a)"}
+<div class="notification notification-empty">{$no_notifications}</div>
+{else}
 {loop="list_a"}
     <div class="notification">
         <span class="small">{$value.date_n} {$value.time_n}</span>
@@ -22,3 +25,4 @@
     {/if}
     </div>
 {/loop}
+{/if}

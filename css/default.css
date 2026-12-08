@@ -1385,6 +1385,13 @@ span.nerdz-code-wrapper code.prettyprint {
     color: var(--muted);
 }
 
+#notify_list .notification-empty,
+#notify_list .notification-empty:hover {
+    color: var(--muted);
+    background: none;
+    text-align: center;
+}
+
 #pr_lo {
     padding: 8px;
     color: var(--muted);
@@ -2198,11 +2205,23 @@ th[id]:not(:empty) {
 
 /* --------------------------------------------------- faq & ajax forms */
 .faq .question {
-    margin: 18px 0 6px;
-    color: var(--accent);
+    margin: 22px 0 6px;
     font-size: 1.05rem;
     font-weight: 600;
-    cursor: pointer;
+}
+
+/* the question links to itself, to share it: it reads as a heading */
+.faq .question a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.faq .question a:hover {
+    color: var(--accent);
+}
+
+.faq .question:target a {
+    color: var(--accent);
 }
 
 .faq .answer {
@@ -2263,6 +2282,10 @@ button.linkbtn:hover {
 .delete-confirm .form-actions {
     justify-content: center;
     margin-top: 10px;
+}
+
+.muted {
+    color: var(--muted);
 }
 
 .sr-only {

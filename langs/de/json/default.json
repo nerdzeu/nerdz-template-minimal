@@ -1,6 +1,7 @@
 {
     "MENU": "Menü",
     "NOTIFICATIONS": "Benachrichtigungen",
+    "NO_NOTIFICATIONS": "Noch keine Benachrichtigungen",
     "APPEARANCE": "Darstellung",
     "APPEARANCE_AUTO": "Automatisch (System)",
     "APPEARANCE_LIGHT": "Hell",
