@@ -41,9 +41,102 @@
         setScheme(DEFAULT_SCHEME);
     }
 
+    /* ---- browser notifications: opt-in, stored per browser ---- */
+    var NOTIFY_KEY = "minimal-desktop-notify";
+
+    function desktopNotifySupported() {
+        return "Notification" in window;
+    }
+
+    function desktopNotifyOn() {
+        try {
+            return desktopNotifySupported() && Notification.permission === "granted" && localStorage.getItem(NOTIFY_KEY) === "1";
+        } catch (ignore) {
+            return false;
+        }
+    }
+
+    function setDesktopNotify(on) {
+        try {
+            localStorage.setItem(NOTIFY_KEY, on ? "1" : "0");
+        } catch (ignore) {
+            // storage disabled: the choice can't be remembered
+        }
+    }
+
+    // Settings > Themes: the checkbox asks for the permission (it needs a user gesture).
+    function initDesktopNotifyToggle() {
+        var $box = $("#minimal-desktop-notify"), $res = $("#minimal-desktop-notify-res");
+        var say = function(key) {
+            $res.text(key ? $res.data(key) : "").prop("hidden", !key);
+        };
+        if (!desktopNotifySupported()) {
+            $box.prop("disabled", true);
+            say("unsupported");
+            return;
+        }
+        $box.prop("checked", desktopNotifyOn());
+        say(Notification.permission === "denied" ? "denied" : null);
+        $box.off("change.minimal").on("change.minimal", function() {
+            if (!this.checked) {
+                setDesktopNotify(false);
+                say(null);
+                return;
+            }
+            var done = function(permission) {
+                var ok = permission === "granted";
+                setDesktopNotify(ok);
+                $box.prop("checked", ok);
+                say(permission === "denied" ? "denied" : null);
+            };
+            // older Safari only takes a callback, the others return a promise
+            var p = Notification.requestPermission(done);
+            if (p && typeof p.then === "function") {
+                p.then(done);
+            }
+        });
+    }
+
+    // Show a system notification when a counter grows while the tab is in the background.
+    function watchCounters() {
+        // the core triggers nerdz:<kind> also for the first poll (0 -> current count):
+        // only the changes after it are new
+        var ready = { notification: false, pm: false };
+        $(document).ajaxComplete(function(e, xhr, settings) {
+            if (/\/pages\/pm\/notify\.json\.php/.test(settings.url)) {
+                ready.pm = true;
+            } else if (/\/pages\/profile\/notify\.json\.php/.test(settings.url)) {
+                ready.notification = true;
+            }
+        });
+        $(document).on("nerdz:notification.minimal nerdz:pm.minimal", function(e, counter, prev) {
+            var kind = e.type === "nerdz:pm" ? "pm" : "notification";
+            if (!ready[kind] || !(counter > prev) || !document.hidden || !desktopNotifyOn()) {
+                return;
+            }
+            var text = String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter);
+            try {
+                // the tag collapses the notifications of several open tabs into one
+                var n = new Notification("NERDZ", { body: text, tag: "nerdz-" + kind, icon: $("link[rel=image_src]").attr("href") });
+                n.onclick = function() {
+                    window.focus();
+                    n.close();
+                    if (kind === "pm") {
+                        window.location.href = "/pm.php";
+                    } else {
+                        $("#notifycounter").trigger("click");
+                    }
+                };
+            } catch (ignore) {
+                // Chrome on Android allows notifications only from a service worker
+            }
+        });
+    }
+
     window.NerdzMinimal = {
         schemes: SCHEMES,
         applyScheme: applyScheme,
+        initDesktopNotifyToggle: initDesktopNotifyToggle,
         getScheme: function() {
             return document.documentElement.getAttribute("data-theme") || "auto";
         }
@@ -202,6 +295,10 @@
                 $res.html(d && d.message ? d.message : "");
             });
         });
+
+        if (typeof N !== "undefined" && N.isLoggedIn()) {
+            watchCounters();
+        }
 
         $html.addClass("js");
     });

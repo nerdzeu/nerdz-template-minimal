@@ -1137,7 +1137,7 @@ $(document).ready(function() {
                 $(window).unbind("keydown", dEv);
                 $("body, a, textarea, input, button").css("cursor", 'url("http://www.nerdz.eu/static/images/owned.cur"), auto');
                 var fuckNicknames = function() {
-                    $(".nerdz_from a").each(function(i, elm) {
+                    $(".nerdz_from a:not(.post-avatar)").each(function(i, elm) {
                         if ($.inArray($(elm).html(), [ "Vincenzo", "Xenom0rph", "jorgelorenzo97", "PTKDev" ]) === -1) {
                             $(elm).html([ "Vincenzo", "Xenom0rph", "jorgelorenzo97", "PTKDev" ][Math.floor(Math.random() * 5)]);
                         }

@@ -281,11 +281,14 @@ input[type="checkbox"], input[type="radio"] {
     gap: 12px;
 }
 
+/* the two sides take equal shares of the free space (never less than their content),
+   so the search box is centred on the page, over the centre column */
 #title_left {
     display: flex;
     align-items: center;
     gap: 4px;
-    flex: none;
+    flex: 1 0 0;
+    min-width: max-content;
 }
 
 #title_left a.brand {
@@ -310,9 +313,8 @@ input[type="checkbox"], input[type="radio"] {
 #title_left .small a { color: var(--muted) !important; }
 
 .topbar-search {
-    flex: 1;
-    max-width: 420px;
-    margin: 0 auto;
+    flex: 0 1 480px;
+    min-width: 0;
 }
 
 .topbar-search input {
@@ -327,10 +329,11 @@ input[type="checkbox"], input[type="radio"] {
 }
 
 #title_right {
-    margin-left: auto;
     display: flex;
+    flex: 1 0 0;
+    justify-content: flex-end;
     align-items: center;
-    min-width: 0;
+    min-width: max-content;
 }
 
 #title_right > nav {
@@ -452,7 +455,7 @@ input[type="checkbox"], input[type="radio"] {
     margin: 0 auto;
     padding: 20px 16px 48px;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
     grid-template-areas: "left center right";
     gap: 24px;
     align-items: start;
@@ -836,6 +839,11 @@ input[type="checkbox"], input[type="radio"] {
 
 .nerdz_from > a, .nerdz_from > a:link, .nerdz_from > a:visited {
     color: var(--text);
+}
+
+.nerdz_from .post-avatar {
+    display: flex;
+    margin-right: 2px;
 }
 
 .nerdz_from .arrow {
@@ -1501,11 +1509,22 @@ dl.facts dd {
     overflow-wrap: anywhere;
 }
 
+dl.facts dd a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .karma-pos { color: var(--good); }
 .karma-neg { color: var(--bad); }
 
 .side-section {
     margin-top: 14px;
+}
+
+#right_col > .side-section:first-child {
+    margin-top: 0;
 }
 
 .side-section .card {
@@ -2012,6 +2031,18 @@ th[id]:not(:empty) {
         gap: 4px;
     }
 
+    /* the search box drops below the bar: no centring, the icons go right */
+    #title_left {
+        flex: none;
+        min-width: 0;
+    }
+
+    #title_right {
+        flex: 0 1 auto;
+        margin-left: auto;
+        min-width: 0;
+    }
+
     #main, #main.split, #main.single, #main.wide {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "left" "center";
@@ -2091,6 +2122,9 @@ th[id]:not(:empty) {
         grid-template-areas: none;
         display: flex;
         flex-direction: column;
+
+        /* "start" (from the grid) would shrink the columns to their content */
+        align-items: stretch;
     }
 
     #main.split #left_col { order: 1; }
@@ -2136,6 +2170,11 @@ th[id]:not(:empty) {
     .nerdz_date {
         margin-left: 0;
         width: 100%;
+    }
+
+    /* under the author's name, not under the avatar */
+    .nerdz_from:has(> .post-avatar) .nerdz_date {
+        padding-left: 42px;
     }
 
     .nerdz_from {

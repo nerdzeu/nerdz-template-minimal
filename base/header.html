@@ -1,4 +1,4 @@
-<header id="site_title"{if="$logged_b"} data-me="{$myusername_n}"{/if}>
+<header id="site_title"{if="$logged_b"} data-me="{$myusername_n}" data-notify-text="{$new_notifications_count}" data-pm-text="{$new_pms_count}"{/if}>
     <div class="topbar-inner">
         {if="$logged_b"}
         <button type="button" class="iconbtn menu-toggle" aria-label="{$menu}" aria-expanded="false">

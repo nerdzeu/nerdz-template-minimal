@@ -7,5 +7,11 @@
     "APPEARANCE_LIGHT": "Chiaro",
     "APPEARANCE_DARK": "Scuro",
     "SIDEBAR": "Barra laterale",
-    "ABOUT_NERDZ": "Informazioni su NERDZ"
+    "ABOUT_NERDZ": "Informazioni su NERDZ",
+    "BROWSER_NOTIFICATIONS": "Notifiche del browser",
+    "BROWSER_NOTIFICATIONS_HINT": "Mostra una notifica di sistema per nuove notifiche e messaggi privati quando NERDZ è in una scheda in background. Vale solo per questo browser.",
+    "BROWSER_NOTIFICATIONS_DENIED": "Bloccate: consenti le notifiche per questo sito nelle impostazioni del browser.",
+    "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Questo browser non supporta le notifiche.",
+    "NEW_NOTIFICATIONS_COUNT": "Nuove notifiche: %d",
+    "NEW_PMS_COUNT": "Nuovi messaggi privati: %d"
 }

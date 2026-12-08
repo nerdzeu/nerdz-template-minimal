@@ -7,5 +7,11 @@
     "APPEARANCE_LIGHT": "Luminos",
     "APPEARANCE_DARK": "Întunecat",
     "SIDEBAR": "Bară laterală",
-    "ABOUT_NERDZ": "Despre NERDZ"
+    "ABOUT_NERDZ": "Despre NERDZ",
+    "BROWSER_NOTIFICATIONS": "Notificări în browser",
+    "BROWSER_NOTIFICATIONS_HINT": "Afișează o notificare de sistem pentru notificări și mesaje private noi cât timp NERDZ este într-o filă din fundal. Se aplică doar acestui browser.",
+    "BROWSER_NOTIFICATIONS_DENIED": "Blocate: permite notificările pentru acest site în setările browserului.",
+    "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Acest browser nu acceptă notificări.",
+    "NEW_NOTIFICATIONS_COUNT": "Notificări noi: %d",
+    "NEW_PMS_COUNT": "Mesaje private noi: %d"
 }

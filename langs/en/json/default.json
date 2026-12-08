@@ -7,5 +7,11 @@
     "APPEARANCE_LIGHT": "Light",
     "APPEARANCE_DARK": "Dark",
     "SIDEBAR": "Sidebar",
-    "ABOUT_NERDZ": "About NERDZ"
+    "ABOUT_NERDZ": "About NERDZ",
+    "BROWSER_NOTIFICATIONS": "Browser notifications",
+    "BROWSER_NOTIFICATIONS_HINT": "Show a system notification for new notifications and private messages while NERDZ is in a background tab. It applies to this browser only.",
+    "BROWSER_NOTIFICATIONS_DENIED": "Blocked: allow notifications for this site in the browser settings.",
+    "BROWSER_NOTIFICATIONS_UNSUPPORTED": "This browser does not support notifications.",
+    "NEW_NOTIFICATIONS_COUNT": "New notifications: %d",
+    "NEW_PMS_COUNT": "New private messages: %d"
 }
