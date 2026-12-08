@@ -144,15 +144,33 @@
         });
         $(document).on("nerdz:notification.minimal nerdz:pm.minimal", function(e, counter, prev) {
             var kind = e.type === "nerdz:pm" ? "pm" : "notification";
+            if (counter < prev) {
+                try {
+                    localStorage.removeItem("minimal-notified-" + kind);
+                } catch (ignore) {
+                    // no storage: nothing to forget
+                }
+            }
             // "away": another tab, or another window in front of this one
             var away = document.hidden || !document.hasFocus();
             if (!ready[kind] || !(counter > prev) || !away || !desktopNotifyOn()) {
                 return;
             }
+            // several open tabs see the same new count: the first one to see it notifies
+            var shownKey = "minimal-notified-" + kind;
+            try {
+                if (localStorage.getItem(shownKey) === String(counter)) {
+                    return;
+                }
+                localStorage.setItem(shownKey, String(counter));
+            } catch (ignore) {
+                // no storage: each tab notifies
+            }
             var text = String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter);
             try {
-                // the tag collapses the notifications of several open tabs into one
-                var n = new Notification("NERDZ", { body: text, tag: "nerdz-" + kind, icon: $("link[rel=image_src]").attr("href") });
+                // the tag collapses the notifications of several open tabs into one; without
+                // renotify, Chrome replaces one still in the tray silently, with no popup
+                var n = new Notification("NERDZ", { body: text, tag: "nerdz-" + kind, renotify: true, icon: $("link[rel=image_src]").attr("href") });
                 n.onclick = function() {
                     window.focus();
                     n.close();
