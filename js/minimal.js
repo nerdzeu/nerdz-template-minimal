@@ -6,18 +6,25 @@
     "use strict";
 
     var SCHEMES = ["auto", "light", "dark"];
-    var STORE_KEY = "minimal-scheme";
+    var DEFAULT_SCHEME = "dark";
+    // only an explicit choice is stored here (the old "minimal-scheme" key also held the implicit default)
+    var STORE_KEY = "minimal-color-scheme";
 
-    // Apply the stored scheme as early as possible (this file is loaded in <head>) to avoid a flash.
-    function applyScheme(scheme) {
+    function setScheme(scheme) {
         if (SCHEMES.indexOf(scheme) === -1) {
-            scheme = "auto";
+            scheme = DEFAULT_SCHEME;
         }
         if (scheme === "auto") {
             document.documentElement.removeAttribute("data-theme");
         } else {
             document.documentElement.setAttribute("data-theme", scheme);
         }
+        return scheme;
+    }
+
+    // Apply and remember a scheme the user chose.
+    function applyScheme(scheme) {
+        scheme = setScheme(scheme);
         try {
             localStorage.setItem(STORE_KEY, scheme);
         } catch (ignore) {
@@ -26,10 +33,12 @@
         return scheme;
     }
 
+    // Apply the stored scheme as early as possible (this file is loaded in <head>) to avoid a flash.
     try {
-        applyScheme(localStorage.getItem(STORE_KEY) || "auto");
+        localStorage.removeItem("minimal-scheme");
+        setScheme(localStorage.getItem(STORE_KEY) || DEFAULT_SCHEME);
     } catch (ignore) {
-        // see above
+        setScheme(DEFAULT_SCHEME);
     }
 
     window.NerdzMinimal = {
@@ -136,7 +145,7 @@
             var $form = $(this), t = $("#title_right"), tmp = t.html();
             N.json.login($form.serialize() + "&query_string=" + encodeURIComponent($form.data("querystring") || ""), function(r) {
                 if (r.status === "ok") {
-                    t.html($("<h2>").text(r.message));
+                    t.html($("<h2>").html(r.message)); // lang strings come escaped, with <br /> for new lines
                     setTimeout(function() {
                         if (typeof r.redirect === "undefined") {
                             document.location.reload();
@@ -145,7 +154,7 @@
                         }
                     }, 1500);
                 } else {
-                    t.html($("<h2 class='error'>").text(r.message));
+                    t.html($("<h2 class='error'>").html(r.message));
                     setTimeout(function() {
                         t.html(tmp);
                     }, 1500);
@@ -190,7 +199,7 @@
             }
             $res.text("…");
             N.json.setTemplateVars({ vars: { scheme: scheme }, tok: $(this).data("tok") }, function(d) {
-                $res.text(d && d.message ? d.message : "");
+                $res.html(d && d.message ? d.message : "");
             });
         });
 

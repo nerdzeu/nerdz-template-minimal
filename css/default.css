@@ -2,8 +2,9 @@
  * NERDZ Minimal - default stylesheet.
  *
  * Design tokens first: every colour used below comes from these variables.
- * The scheme follows the OS setting, and can be forced by the user
- * (Settings > Themes > Appearance) through html[data-theme="light|dark"].
+ * js/minimal.js sets html[data-theme="dark"] by default, "light" when the user
+ * chooses it (Settings > Themes > Appearance) and no attribute for "auto",
+ * which follows the OS setting.
  */
 :root {
     --bg: #f5f6f8;
