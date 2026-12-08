@@ -1862,6 +1862,26 @@ th[id]:not(:empty) {
     flex: 1;
 }
 
+/* the same links at the bottom of the home/search side menu: the footer
+   is out of reach there, behind the infinite scroll */
+.side-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 22px;
+    padding: 12px 10px 0;
+    border-top: 1px solid var(--border);
+    font-size: .8em;
+}
+
+.side-footer a, .side-footer a:link, .side-footer a:visited {
+    color: var(--muted);
+}
+
+.side-footer a:hover {
+    color: var(--text);
+}
+
 /* the cookie notice is emitted with inline styles by the core */
 #cookieChoiceInfo {
     left: 50% !important;
@@ -2272,6 +2292,11 @@ button.linkbtn:hover {
 
     #title_left a.brand {
         font-size: 17px;
+    }
+
+    /* no room for it: "Report a bug" is in the side menu (home/search) or the footer */
+    .bugbtn {
+        display: none !important;
     }
 }
 
