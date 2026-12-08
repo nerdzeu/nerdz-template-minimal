@@ -1762,6 +1762,12 @@ th[id]:not(:empty) {
     grid-column: 1 / -1;
 }
 
+/* the core's description has a line break in it */
+.create-project-descr {
+    margin-top: 0;
+    white-space: pre-line;
+}
+
 .captcha-row {
     display: flex;
     align-items: center;

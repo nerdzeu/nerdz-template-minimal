@@ -1,48 +1,42 @@
-<div id="left_col">&nbsp;</div>
-<div id="center_col">
-    <div>{$create_project_descr}</div>
-    <hr />
-
-    <form id="create">
-        <table class="page" style="width:80%">
-        <tr>
-            <td>{$project_name}:</td>
-            <td>
-                <input type="text" name="name"/>
-            </td>
-        </tr>
-        <tr>
-            <td>{$description}:</td>
-            <td>
-                <textarea name="description" style="width:370px; height: 240px"></textarea>
-            </td>
-        </tr>
-        <tr>
-            <td>{$captcha}:<br />
-                <img alt="" id="captcha" title="captcha" style="border: 1px solid #FFF" width="90" height="30" />
-                &nbsp;<span onclick="N.reloadCaptcha()" style="font-size:6pt; cursor: pointer">{$reload_captcha}</span>
-            </td>
-            <td><input type="text" name="captcha" /></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td><input type="submit" value="{$create}" /></td>
-        </tr>
-        </table>
-    </form>
+<div id="main" class="single">
+    <main id="center_col">
+        <h1 class="page-head">{$create_project}</h1>
+        <div class="card">
+            <p class="light create-project-descr">{$create_project_descr}</p>
+            <form id="create" class="form-grid">
+                <label for="create-name">{$project_name}</label>
+                <input type="text" id="create-name" name="name" autocomplete="off" required />
+                <label for="create-description">{$description}</label>
+                <textarea id="create-description" name="description" rows="6"></textarea>
+                <label for="create-captcha">{$captcha}</label>
+                <div>
+                    <div class="captcha-row">
+                        <img alt="captcha" id="captcha" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#" width="90" height="30" />
+                        <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+                    </div>
+                    <input type="text" id="create-captcha" name="captcha" autocomplete="off" required />
+                </div>
+                <span></span>
+                <div><input type="submit" value="{$create}" /></div>
+                <div class="full"><div class="error" id="err"></div></div>
+            </form>
+        </div>
+    </main>
 </div>
-<div id="left_col"><div class="error" id="err" style="margin-top:80px"></div></div>
-<br /><br />
 <script>
-$(document).ready(function() {
-    $("#create").on('submit',function(e) {
+$(function() {
+    // we get here from the URL of a project that does not exist (/name:): offer that name
+    var wanted = decodeURIComponent(location.pathname.replace(/^\//, "").replace(/:.*$/, ""));
+    $("#create-name").val(wanted);
+
+    $("#create").on("submit", function(e) {
         e.preventDefault();
-        N.json.createProject($(this).serialize(),function(d) {
+        N.json.createProject($(this).serialize(), function(d) {
             $("#err").html(d.message);
-            if(d.status == 'ok') {
-                location.href = '/'+encodeURIComponent($("#create").find("input[name=name]").val())+':';
+            if (d.status == "ok") {
+                location.href = "/" + encodeURIComponent($("#create-name").val()) + ":";
             }
-        });    
+        });
     });
 });
 </script>

@@ -68,6 +68,7 @@ const PAGES = {
         "/tester.2",
         "/compilers:",
         "/compilers:members",
+        "/NERDZilla:",
         "/pm.php",
         "/preferences.php",
         "/application.php",

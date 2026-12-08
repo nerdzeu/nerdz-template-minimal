@@ -13,5 +13,6 @@
     "BROWSER_NOTIFICATIONS_DENIED": "Blokirano: dopusti obavijesti za ovu stranicu u postavkama preglednika.",
     "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Ovaj preglednik ne podržava obavijesti.",
     "NEW_NOTIFICATIONS_COUNT": "Nove obavijesti: %d",
-    "NEW_PMS_COUNT": "Nove privatne poruke: %d"
+    "NEW_PMS_COUNT": "Nove privatne poruke: %d",
+    "CREATE_PROJECT": "Stvori projekt"
 }

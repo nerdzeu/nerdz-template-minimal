@@ -13,5 +13,6 @@
     "BROWSER_NOTIFICATIONS_DENIED": "Bloqueadas: permita notificações para este site nas configurações do navegador.",
     "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Este navegador não suporta notificações.",
     "NEW_NOTIFICATIONS_COUNT": "Novas notificações: %d",
-    "NEW_PMS_COUNT": "Novas mensagens privadas: %d"
+    "NEW_PMS_COUNT": "Novas mensagens privadas: %d",
+    "CREATE_PROJECT": "Criar um projeto"
 }
