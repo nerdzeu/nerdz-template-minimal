@@ -2293,6 +2293,11 @@ button.linkbtn:hover {
     #title_left a.brand {
         font-size: 17px;
     }
+
+    /* no room for it: "Report a bug" is in the side menu (home/search) or the footer */
+    .bugbtn {
+        display: none !important;
+    }
 }
 
 .delete-confirm {
