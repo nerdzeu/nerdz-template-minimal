@@ -14,5 +14,8 @@
     "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Ovaj preglednik ne podržava obavijesti.",
     "NEW_NOTIFICATIONS_COUNT": "Nove obavijesti: %d",
     "NEW_PMS_COUNT": "Nove privatne poruke: %d",
-    "CREATE_PROJECT": "Stvori projekt"
+    "CREATE_PROJECT": "Stvori projekt",
+    "BROWSER_NOTIFICATIONS_ASK": "Želiš li obavijest preglednika kada imaš nove obavijesti ili privatne poruke?",
+    "BROWSER_NOTIFICATIONS_ENABLE": "Uključi",
+    "BROWSER_NOTIFICATIONS_LATER": "Ne sada"
 }

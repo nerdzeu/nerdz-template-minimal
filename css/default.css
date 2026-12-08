@@ -1907,6 +1907,38 @@ th[id]:not(:empty) {
     color: var(--text);
 }
 
+/* invitation to turn on browser notifications (minimal.js), where the cookie notice goes */
+#notify-invite {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    width: min(680px, calc(100% - 24px));
+    padding: 12px 16px;
+    transform: translateX(-50%);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    font-size: 13px;
+}
+
+#notify-invite p {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.notify-invite-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
 /* the cookie notice is emitted with inline styles by the core */
 #cookieChoiceInfo {
     left: 50% !important;

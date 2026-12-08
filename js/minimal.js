@@ -41,19 +41,59 @@
         setScheme(DEFAULT_SCHEME);
     }
 
-    /* ---- browser notifications: opt-in, stored per browser ---- */
-    var NOTIFY_KEY = "minimal-desktop-notify";
+    /* ---- browser notifications: on when the browser allows them, unless turned off here ---- */
+    var NOTIFY_KEY = "minimal-desktop-notify"; // "1" on, "0" off or "not now", unset: never asked
 
     function desktopNotifySupported() {
-        return "Notification" in window;
+        // Chrome on Android shows notifications only from a service worker
+        return "Notification" in window && !/Android/i.test(navigator.userAgent);
+    }
+
+    function desktopNotifyChoice() {
+        try {
+            return localStorage.getItem(NOTIFY_KEY);
+        } catch (ignore) {
+            return null;
+        }
     }
 
     function desktopNotifyOn() {
-        try {
-            return desktopNotifySupported() && Notification.permission === "granted" && localStorage.getItem(NOTIFY_KEY) === "1";
-        } catch (ignore) {
-            return false;
+        return desktopNotifySupported() && Notification.permission === "granted" && desktopNotifyChoice() !== "0";
+    }
+
+    // Ask the browser (only from a click: Firefox and Safari refuse otherwise) and remember the outcome.
+    function requestDesktopNotify(then) {
+        var done = function(permission) {
+            setDesktopNotify(permission === "granted");
+            then(permission);
+        };
+        // older Safari only takes a callback, the others return a promise
+        var p = Notification.requestPermission(done);
+        if (p && typeof p.then === "function") {
+            p.then(done);
         }
+    }
+
+    // Invite to turn them on, once: a small box at the bottom, after the cookie notice is gone.
+    function inviteDesktopNotify() {
+        var $header = $("#site_title");
+        if (!desktopNotifySupported() || Notification.permission !== "default" || desktopNotifyChoice() !== null ||
+            !$header.data("notify-ask") || $("#cookieChoiceInfo").length) {
+            return;
+        }
+        var $box = $("<div>", { id: "notify-invite", role: "region", "aria-label": $header.data("notify-ask") })
+            .append($("<p>").text($header.data("notify-ask")))
+            .append($("<div>", { "class": "notify-invite-actions" })
+                .append($("<button>", { type: "button", "class": "btn btn-primary notify-invite-yes" }).text($header.data("notify-enable")))
+                .append($("<button>", { type: "button", "class": "btn notify-invite-no" }).text($header.data("notify-later"))));
+        $box.on("click", ".notify-invite-yes", function() {
+            $box.remove();
+            requestDesktopNotify(function() {});
+        }).on("click", ".notify-invite-no", function() {
+            $box.remove();
+            setDesktopNotify(false);
+        });
+        $("body").append($box);
     }
 
     function setDesktopNotify(on) {
@@ -83,21 +123,14 @@
                 say(null);
                 return;
             }
-            var done = function(permission) {
-                var ok = permission === "granted";
-                setDesktopNotify(ok);
-                $box.prop("checked", ok);
+            requestDesktopNotify(function(permission) {
+                $box.prop("checked", permission === "granted");
                 say(permission === "denied" ? "denied" : null);
-            };
-            // older Safari only takes a callback, the others return a promise
-            var p = Notification.requestPermission(done);
-            if (p && typeof p.then === "function") {
-                p.then(done);
-            }
+            });
         });
     }
 
-    // Show a system notification when a counter grows while the tab is in the background.
+    // Show a system notification when a counter grows while the user is elsewhere.
     function watchCounters() {
         // the core triggers nerdz:<kind> also for the first poll (0 -> current count):
         // only the changes after it are new
@@ -111,7 +144,9 @@
         });
         $(document).on("nerdz:notification.minimal nerdz:pm.minimal", function(e, counter, prev) {
             var kind = e.type === "nerdz:pm" ? "pm" : "notification";
-            if (!ready[kind] || !(counter > prev) || !document.hidden || !desktopNotifyOn()) {
+            // "away": another tab, or another window in front of this one
+            var away = document.hidden || !document.hasFocus();
+            if (!ready[kind] || !(counter > prev) || !away || !desktopNotifyOn()) {
                 return;
             }
             var text = String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter);
@@ -128,7 +163,7 @@
                     }
                 };
             } catch (ignore) {
-                // Chrome on Android allows notifications only from a service worker
+                // the browser refused to show it: nothing else to do
             }
         });
     }
@@ -298,6 +333,11 @@
 
         if (typeof N !== "undefined" && N.isLoggedIn()) {
             watchCounters();
+            inviteDesktopNotify();
+            // the invitation waits for the cookie notice to be dismissed
+            $(document).on("click", "#cookieChoiceDismiss", function() {
+                setTimeout(inviteDesktopNotify, 0);
+            });
         }
 
         $html.addClass("js");

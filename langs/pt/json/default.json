@@ -14,5 +14,8 @@
     "BROWSER_NOTIFICATIONS_UNSUPPORTED": "Este navegador não suporta notificações.",
     "NEW_NOTIFICATIONS_COUNT": "Novas notificações: %d",
     "NEW_PMS_COUNT": "Novas mensagens privadas: %d",
-    "CREATE_PROJECT": "Criar um projeto"
+    "CREATE_PROJECT": "Criar um projeto",
+    "BROWSER_NOTIFICATIONS_ASK": "Receber uma notificação do navegador quando tiver novas notificações ou mensagens privadas?",
+    "BROWSER_NOTIFICATIONS_ENABLE": "Ativar",
+    "BROWSER_NOTIFICATIONS_LATER": "Agora não"
 }
