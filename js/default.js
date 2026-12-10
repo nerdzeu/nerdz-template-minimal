@@ -483,22 +483,27 @@ $(document).ready(function() {
     });
     plist.on("click", ".delcomment", function() {
         var refto = $("#" + $(this).data("refto"));
-        var text = refto.html();
-        refto.html('<div style="text-align:center">' + N.getLangData().ARE_YOU_SURE + '<br /><span class="delcommentyes">YES</span>&nbsp;|&nbsp;<span class="delcommentno">NO</span></div>');
+        // the comment is a two-column grid (avatar | body): ask inside its text, like the edit form
+        var body = refto.children(".nerdz_comments");
+        if (body.children(".delete-confirm").length) {
+            return;
+        }
+        var text = body.html();
+        body.html('<div class="delete-confirm">' + N.getLangData().ARE_YOU_SURE + '<div class="form-actions"><button type="button" class="delcommentyes">YES</button><button type="button" class="delcommentno">NO</button></div></div>');
         var hcid = $(this).data("hcid");
-        refto.on("click", ".delcommentyes", function() {
-            N.json[plist.data("type")].delComment({
+        body.one("click", ".delcommentyes", function() {
+            N.json[getParentPostType(refto)].delComment({
                 hcid: hcid
             }, function(d) {
                 if (d.status == "ok") {
                     refto.remove();
                 } else {
-                    refto.html(d.message);
+                    body.html(d.message);
                 }
             });
         });
-        refto.on("click", ".delcommentno", function() {
-            refto.html(text);
+        body.one("click", ".delcommentno", function() {
+            body.off("click").html(text);
         });
     });
     plist.on("submit", ".frmcomment", function(e) {
