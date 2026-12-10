@@ -8,6 +8,8 @@
     "APPEARANCE_DARK": "Escuro",
     "SIDEBAR": "Barra lateral",
     "ABOUT_NERDZ": "Sobre o NERDZ",
+    "COMPACT_MODE": "Modo compacto",
+    "COMPACT_MODE_HINT": "Menos espaço à volta de publicações, comentários e menus, para caber mais no ecrã.",
     "BROWSER_NOTIFICATIONS": "Notificações do navegador",
     "BROWSER_NOTIFICATIONS_HINT": "Mostra uma notificação do sistema para novas notificações e mensagens privadas enquanto o NERDZ está numa aba em segundo plano. Vale apenas para este navegador.",
     "BROWSER_NOTIFICATIONS_DENIED": "Bloqueadas: permita notificações para este site nas configurações do navegador.",

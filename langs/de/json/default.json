@@ -8,6 +8,8 @@
     "APPEARANCE_DARK": "Dunkel",
     "SIDEBAR": "Seitenleiste",
     "ABOUT_NERDZ": "Über NERDZ",
+    "COMPACT_MODE": "Kompakter Modus",
+    "COMPACT_MODE_HINT": "Weniger Abstand um Beiträge, Kommentare und Menüs, damit mehr auf den Bildschirm passt.",
     "BROWSER_NOTIFICATIONS": "Browser-Benachrichtigungen",
     "BROWSER_NOTIFICATIONS_HINT": "Zeigt eine Systembenachrichtigung für neue Benachrichtigungen und private Nachrichten, während NERDZ in einem Hintergrund-Tab ist. Gilt nur für diesen Browser.",
     "BROWSER_NOTIFICATIONS_DENIED": "Blockiert: Erlaube Benachrichtigungen für diese Seite in den Browser-Einstellungen.",

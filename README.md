@@ -11,8 +11,8 @@ so it works with an unmodified nerdz.eu.
 
 The template lives in `tpl/<number>/` of nerdz.eu; this repository is meant to be the `tpl/1`
 submodule. Once it is there, users pick it in *Settings → Themes*. The colour scheme
-(automatic, light or dark) is chosen in the same panel and stored with the user's template
-variables.
+(automatic, light or dark) and compact mode (about 20% less padding, margin and gap, through the
+`--sp` CSS variable) are chosen in the same panel and stored with the user's template variables.
 
 ## Layout
 

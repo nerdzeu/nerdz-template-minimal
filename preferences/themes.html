@@ -22,10 +22,15 @@
         </select>
         <span id="minimal-scheme-res" class="small light"></span>
     </div>
+    <span class="label">{$compact_mode}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="minimal-compact" data-tok="{$tok_n}" /> {$compact_mode_hint}</label>
+        <p id="minimal-compact-res" class="small light" hidden></p>
+    </div>
     <span class="label">{$browser_notifications}</span>
     <div>
         <label class="check"><input type="checkbox" id="minimal-desktop-notify" /> {$browser_notifications_hint}</label>
         <p id="minimal-desktop-notify-res" class="small light" data-denied="{$browser_notifications_denied}" data-unsupported="{$browser_notifications_unsupported}" hidden></p>
     </div>
 </div>
-<script>$("#minimal-scheme").val(NerdzMinimal.getScheme()); NerdzMinimal.initDesktopNotifyToggle();</script>
+<script>$("#minimal-scheme").val(NerdzMinimal.getScheme()); $("#minimal-compact").prop("checked", NerdzMinimal.isCompact()); NerdzMinimal.initDesktopNotifyToggle();</script>

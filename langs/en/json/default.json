@@ -8,6 +8,8 @@
     "APPEARANCE_DARK": "Dark",
     "SIDEBAR": "Sidebar",
     "ABOUT_NERDZ": "About NERDZ",
+    "COMPACT_MODE": "Compact mode",
+    "COMPACT_MODE_HINT": "Less space around posts, comments and menus, to fit more on the screen.",
     "BROWSER_NOTIFICATIONS": "Browser notifications",
     "BROWSER_NOTIFICATIONS_HINT": "Show a system notification for new notifications and private messages while NERDZ is in a background tab. It applies to this browser only.",
     "BROWSER_NOTIFICATIONS_DENIED": "Blocked: allow notifications for this site in the browser settings.",

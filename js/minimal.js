@@ -41,6 +41,39 @@
         setScheme(DEFAULT_SCHEME);
     }
 
+    /* ---- compact mode: less padding and margin everywhere (Settings > Themes) ---- */
+    var COMPACT_KEY = "minimal-compact"; // "1" on, unset off
+
+    function setCompact(on) {
+        if (on) {
+            document.documentElement.setAttribute("data-density", "compact");
+        } else {
+            document.documentElement.removeAttribute("data-density");
+        }
+        return on;
+    }
+
+    // Apply and remember the user's choice.
+    function applyCompact(on) {
+        on = setCompact(!!on);
+        try {
+            if (on) {
+                localStorage.setItem(COMPACT_KEY, "1");
+            } else {
+                localStorage.removeItem(COMPACT_KEY);
+            }
+        } catch (ignore) {
+            // storage can be disabled: the choice simply won't persist locally
+        }
+        return on;
+    }
+
+    try {
+        setCompact(localStorage.getItem(COMPACT_KEY) === "1");
+    } catch (ignore) {
+        // no storage: normal spacing
+    }
+
     /* ---- browser notifications: on when the browser allows them, unless turned off here ---- */
     var NOTIFY_KEY = "minimal-desktop-notify"; // "1" on, "0" off or "not now", unset: never asked
 
@@ -189,6 +222,10 @@
     window.NerdzMinimal = {
         schemes: SCHEMES,
         applyScheme: applyScheme,
+        applyCompact: applyCompact,
+        isCompact: function() {
+            return document.documentElement.getAttribute("data-density") === "compact";
+        },
         initDesktopNotifyToggle: initDesktopNotifyToggle,
         getScheme: function() {
             return document.documentElement.getAttribute("data-theme") || "auto";
@@ -204,6 +241,9 @@
         var vars = typeof N !== "undefined" && N.tplVars ? N.tplVars : null;
         if (vars && vars.scheme) {
             applyScheme(vars.scheme);
+        }
+        if (vars && typeof vars.compact !== "undefined") {
+            applyCompact(vars.compact === "1");
         }
 
         /* ---- mobile toggles ---- */
@@ -337,6 +377,13 @@
             }
         }
 
+        // The server stores the template's variables as a whole: change one, keep the others.
+        function withTplVar(key, value) {
+            var vars = $.extend({}, typeof N.tplVars === "object" && N.tplVars ? N.tplVars : {});
+            vars[key] = value;
+            return vars;
+        }
+
         /* ---- appearance picker (Settings > Themes) ---- */
         $(document).on("change", "#minimal-scheme", function() {
             var scheme = applyScheme($(this).val()), $res = $("#minimal-scheme-res");
@@ -344,7 +391,18 @@
                 return;
             }
             $res.text("…");
-            N.json.setTemplateVars({ vars: { scheme: scheme }, tok: $(this).data("tok") }, function(d) {
+            N.json.setTemplateVars({ vars: withTplVar("scheme", scheme), tok: $(this).data("tok") }, function(d) {
+                $res.html(d && d.message ? d.message : "");
+            });
+        });
+
+        $(document).on("change", "#minimal-compact", function() {
+            var on = applyCompact(this.checked), $res = $("#minimal-compact-res");
+            if (!N.isLoggedIn()) {
+                return;
+            }
+            $res.prop("hidden", false).text("…");
+            N.json.setTemplateVars({ vars: withTplVar("compact", on ? "1" : "0"), tok: $(this).data("tok") }, function(d) {
                 $res.html(d && d.message ? d.message : "");
             });
         });
