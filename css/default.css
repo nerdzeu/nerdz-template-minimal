@@ -1402,6 +1402,55 @@ span.nerdz-code-wrapper code.prettyprint {
     color: var(--muted);
 }
 
+#notify_list .notification:not(.notification-empty) {
+    position: relative;
+    cursor: pointer;
+}
+
+/* unread: a dot on the right, and the text in full colour */
+#notify_list .notification.unread {
+    padding-right: 26px;
+    background: var(--accent-soft);
+}
+
+#notify_list .notification.unread::after {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: var(--accent);
+    border-radius: 50%;
+    content: "";
+}
+
+#notify_list .notification.unread + .notification:not(.unread) {
+    margin-top: calc(6px * var(--sp));
+}
+
+#notify_list .notification-preview {
+    display: -webkit-box;
+    margin-top: calc(2px * var(--sp));
+    overflow: hidden;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+#notify_list .notification-preview b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+#notify_list .notify-head {
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(2px * var(--sp)) calc(6px * var(--sp)) calc(4px * var(--sp));
+}
+
 #notify_list .notification-empty,
 #notify_list .notification-empty:hover {
     color: var(--muted);
