@@ -84,44 +84,97 @@ $(document).ready(function() {
     } else {
         _h.append('<style type="text/css">.nerdz-code-wrapper { background-color: #eee; color: #000; }</style>');
     }
+    // The list shows the unread notifications above the read ones. Opening it reads nothing:
+    // a notification (with the others about the same post) is read when it is clicked.
     $("#notifycounter").on("click", function(e) {
         e.preventDefault();
-        var list = $("#notify_list"), old = $(this).html();
-        var nold = parseInt(old);
-        if (list.length) {
-            if (isNaN(nold) || nold === 0) {
-                list.remove();
-            } else {
-                if (nold > 0) {
-                    list.prepend('<div id="pr_lo">' + loading + "</div>");
-                    N.html.getNotifications(function(d) {
-                        $("#pr_lo").remove();
-                        list.prepend(d);
-                    });
-                }
+        if ($("#notify_list").length) {
+            $("#notify_list").remove();
+            return;
+        }
+        var l = $(document.createElement("div"));
+        l.attr("id", "notify_list");
+        l.html(loading);
+        $("body").append(l);
+        N.html.getNotifications(function(d) {
+            l.html(d);
+        }, "keepUnread");
+        function setCounter(d) {
+            if (d && d.status == "ok") {
+                $("#notifycounter").html(d.message);
             }
-        } else {
-            var l = $(document.createElement("div"));
-            l.attr("id", "notify_list");
-            l.html(loading);
-            $("body").append(l);
-            N.html.getNotifications(function(d) {
-                l.html(d);
+        }
+        function markRead($row, then) {
+            if (!$row.hasClass("unread")) {
+                then();
+                return;
+            }
+            var hpid = $row.data("hpid"), project = /project/.test($row.data("type"));
+            // the server reads every notification about the post: so does the list
+            (hpid ? l.find(".notification.unread[data-hpid='" + hpid + "']").filter(function() {
+                return /project/.test($(this).data("type")) == project;
+            }) : $row).removeClass("unread");
+            if (!l.find(".notification.unread").length) {
+                l.find(".notify-head").remove();
+            }
+            var done = false, go = function() {
+                if (!done) {
+                    done = true;
+                    then();
+                }
+            };
+            N.json.markNotificationRead({ type: $row.data("type"), hpid: hpid || 0, from: $row.data("from") || 0, to: $row.data("to") || 0 }, function(d) {
+                setCounter(d);
+                go();
             });
-            $("#notify_list").on("click", ".notref", function(e) {
-                if (e.ctrlKey) {
+            // a slow answer must not hold the user back
+            setTimeout(go, 1500);
+        }
+        function follow(href) {
+            if (href == window.location.pathname + window.location.hash) {
+                location.reload();
+            } else {
+                location.href = href;
+            }
+        }
+        l.on("click", ".notify-readall", function(e) {
+            // the button goes away: the click must not reach the "click outside closes the list" handler
+            e.stopPropagation();
+            l.find(".notification.unread").removeClass("unread");
+            l.find(".notify-head").remove();
+            N.json.markAllNotificationsRead(setCounter);
+        });
+        // a click anywhere on a notification opens its main link
+        l.on("click", ".notification", function(e) {
+            var $row = $(this), $a = $(e.target).closest("a"), href;
+            if (!$a.length) {
+                $a = $row.find("a.notref");
+            }
+            href = $a.attr("href");
+            if (!href) {
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button == 1) {
+                // opened elsewhere: this page stays, and only has to note it
+                markRead($row, function() {});
+                if ($(e.target).closest("a").length) {
                     return;
                 }
+                window.open(href);
                 e.preventDefault();
-                var href = $(this).attr("href");
-                if (href == window.location.pathname + window.location.hash) {
-                    location.reload();
-                } else {
-                    location.href = href;
-                }
+                return;
+            }
+            e.preventDefault();
+            markRead($row, function() {
+                follow(href);
             });
-        }
-        $(this).html(isNaN(nold) ? old : "0");
+        });
+        // middle click does not fire "click"
+        l.on("auxclick", ".notification a", function(e) {
+            if (e.button == 1) {
+                markRead($(this).closest(".notification"), function() {});
+            }
+        });
     });
     var wrongPages = [ "/bbcode.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
     if ($.inArray(location.pathname, wrongPages) != -1) {

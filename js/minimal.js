@@ -210,6 +210,8 @@
                     if (kind === "pm") {
                         window.location.href = "/pm.php";
                     } else {
+                        // a fresh list: the bell toggles it
+                        $("#notify_list").remove();
                         $("#notifycounter").trigger("click");
                     }
                 };
