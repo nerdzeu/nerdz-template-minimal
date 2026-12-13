@@ -2298,8 +2298,9 @@ th[id]:not(:empty) {
         margin-top: calc(8px * var(--sp));
     }
 
-    /* logged out: login form opens from a button */
-    #loginfrm {
+    /* logged out: the login form in the header opens from a button
+       (the login page shows its own form, e.g. for OAuth2 authorizations) */
+    #site_title #loginfrm {
         display: none;
         position: absolute;
         top: 100%;
@@ -2310,7 +2311,7 @@ th[id]:not(:empty) {
         border-bottom: 1px solid var(--border);
     }
 
-    .login-panel-open #loginfrm {
+    #site_title.login-panel-open #loginfrm {
         display: flex;
     }
 
