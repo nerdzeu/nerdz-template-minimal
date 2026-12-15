@@ -11,10 +11,15 @@
     <div>
         <input type="url" id="app-redirect" name="redirect_uri" value="{$redirecturi_n}" />
     </div>
+{if="$public_b"}
+    <span class="label">Secret</span>
+    <div class="light">None: a public client, it must use PKCE</div>
+{else}
     <label for="secret">Secret</label>
     <div>
         <input type="text" id="secret" name="secret" value="{$secret_n}" readonly />
     </div>
+{/if}
     <label for="id">Client ID</label>
     <div>
         <input type="text" id="id" name="id" value="{$id_n}" readonly />
