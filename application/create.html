@@ -15,6 +15,13 @@
             <div>
                 <input type="url" id="app-redirect" name="redirect_uri" />
             </div>
+            <span class="label">Type</span>
+            <div>
+                <div class="stack">
+                    <label class="check"><input type="radio" name="client_type" value="confidential" checked /> <b>Server</b>: a confidential client, it gets a secret</label>
+                    <label class="check"><input type="radio" name="client_type" value="public" /> <b>Mobile, desktop or browser app</b>: a public client, it has no secret and must use PKCE</label>
+                </div>
+            </div>
             <span class="label">Scope</span>
             <div>
                 <div class="stack">{loop="scopes_a"}<label class="check"><input type="checkbox" name="scopes[]" value="{$key}" /> <b>{$key}</b> {$value}</label>{/loop}</div>
