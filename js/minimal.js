@@ -199,26 +199,92 @@
             } catch (ignore) {
                 // no storage: each tab notifies
             }
-            var text = String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter);
-            try {
-                // the tag collapses the notifications of several open tabs into one; without
-                // renotify, Chrome replaces one still in the tray silently, with no popup
-                var n = new Notification("NERDZ", { body: text, tag: "nerdz-" + kind, renotify: true, icon: $("link[rel=image_src]").attr("href") });
-                n.onclick = function() {
-                    window.focus();
-                    n.close();
-                    if (kind === "pm") {
-                        window.location.href = "/pm.php";
-                    } else {
-                        // a fresh list: the bell toggles it
-                        $("#notify_list").remove();
-                        $("#notifycounter").trigger("click");
-                    }
-                };
-            } catch (ignore) {
-                // the browser refused to show it: nothing else to do
+            var fresh = counter - prev;
+            var summary = function() {
+                showDesktopNotify(kind, {
+                    title: "NERDZ",
+                    body: String($("#site_title").data(kind === "pm" ? "pm-text" : "notify-text") || "").replace("%d", counter),
+                    tag: kind
+                });
+            };
+            if (fresh > PREVIEW_MAX) {
+                // too many to show one by one: the count says more
+                summary();
+                return;
             }
+            // what is new, with the preview of the message, like the push notifications of the app
+            $.ajax({
+                type: "POST",
+                url: "/pages/profile/notifyLatest.json.php",
+                data: { kind: kind, limit: fresh },
+                dataType: "json"
+            }).done(function(d) {
+                var items = d && d.status === "ok" && $.isArray(d.message) ? d.message : [];
+                if (!items.length) {
+                    summary();
+                    return;
+                }
+                // the oldest first: the newest ends on top
+                $.each(items.slice(0, fresh).reverse(), function(i, item) {
+                    showDesktopNotify(kind, item);
+                });
+            }).fail(summary);
         });
+    }
+
+    // the most notifications shown one by one for a single change of a counter
+    var PREVIEW_MAX = 3;
+
+    // item: title, body, tag and, for one notification, the page to open (url) and what to mark
+    // read when it is opened (read). Without url a click opens the list (or the inbox).
+    function showDesktopNotify(kind, item) {
+        try {
+            // the tag collapses the notifications of several open tabs into one, and a newer
+            // notification about the same post replaces the older; without renotify, Chrome
+            // replaces one still in the tray silently, with no popup
+            var n = new Notification(item.title || "NERDZ", {
+                body: item.body || "",
+                tag: "nerdz-" + kind + "-" + (item.tag || ""),
+                renotify: true,
+                icon: $("link[rel=image_src]").attr("href")
+            });
+            n.onclick = function() {
+                window.focus();
+                n.close();
+                if (item.url) {
+                    openDesktopNotify(item);
+                } else if (kind === "pm") {
+                    window.location.href = "/pm.php";
+                } else {
+                    // a fresh list: the bell toggles it
+                    $("#notify_list").remove();
+                    $("#notifycounter").trigger("click");
+                }
+            };
+        } catch (ignore) {
+            // the browser refused to show it: nothing else to do
+        }
+    }
+
+    // open the page of a notification, read first, as a click in the list does
+    function openDesktopNotify(item) {
+        var done = false, go = function() {
+            if (!done) {
+                done = true;
+                if (item.url === window.location.pathname + window.location.hash) {
+                    window.location.reload();
+                } else {
+                    window.location.href = item.url;
+                }
+            }
+        };
+        if (!item.read || !N.json || !N.json.markNotificationRead) {
+            go();
+            return;
+        }
+        N.json.markNotificationRead(item.read, go);
+        // a slow answer must not hold the user back
+        setTimeout(go, 1500);
     }
 
     window.NerdzMinimal = {
