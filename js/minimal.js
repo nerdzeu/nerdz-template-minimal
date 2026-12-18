@@ -97,7 +97,7 @@
 
     function base64UrlBytes(s) {
         var raw = atob((s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
-        var out = new Uint8Array(raw.length);
+        var out = new window.Uint8Array(raw.length);
         for (var i = 0; i < raw.length; i++) {
             out[i] = raw.charCodeAt(i);
         }
@@ -108,7 +108,7 @@
         if (!a || a.byteLength !== b.byteLength) {
             return false;
         }
-        a = new Uint8Array(a);
+        a = new window.Uint8Array(a);
         for (var i = 0; i < b.length; i++) {
             if (a[i] !== b[i]) {
                 return false;
