@@ -78,8 +78,89 @@
     var NOTIFY_KEY = "minimal-desktop-notify"; // "1" on, "0" off or "not now", unset: never asked
 
     function desktopNotifySupported() {
-        // Chrome on Android shows notifications only from a service worker
-        return "Notification" in window && !/Android/i.test(navigator.userAgent);
+        // Chrome on Android shows notifications only from a service worker: there, only push
+        return "Notification" in window && (!/Android/i.test(navigator.userAgent) || pushSupported());
+    }
+
+    /* ---- push: the notifications arrive with every NERDZ tab closed too ---- */
+    // The service worker /push-sw.php shows them, unless a NERDZ tab has the focus; while the
+    // browser is subscribed, the tabs show none of their own (watchCounters).
+    var pushActive = false;
+
+    function pushSupported() {
+        return "serviceWorker" in navigator && "PushManager" in window && window.isSecureContext;
+    }
+
+    function pushRequest(action, data) {
+        return $.ajax({ type: "POST", url: "/pages/profile/push.json.php?action=" + action, data: data || {}, dataType: "json" });
+    }
+
+    function base64UrlBytes(s) {
+        var raw = atob((s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+        var out = new window.Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) {
+            out[i] = raw.charCodeAt(i);
+        }
+        return out;
+    }
+
+    function sameKey(a, b) {
+        if (!a || a.byteLength !== b.byteLength) {
+            return false;
+        }
+        a = new window.Uint8Array(a);
+        for (var i = 0; i < b.length; i++) {
+            if (a[i] !== b[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Subscribe this browser (on) or forget its subscription (off). On every page: the
+    // subscription is registered for the user of the session, at no cost when it already is.
+    function syncPush(on) {
+        if (!pushSupported()) {
+            return;
+        }
+        if (!on) {
+            pushActive = false;
+            navigator.serviceWorker.getRegistration("/").then(function(reg) {
+                return reg && reg.pushManager.getSubscription();
+            }).then(function(sub) {
+                if (sub) {
+                    pushRequest("del", { endpoint: sub.endpoint });
+                    return sub.unsubscribe();
+                }
+            }).catch(function() {});
+            return;
+        }
+        pushRequest("key").done(function(d) {
+            if (!d || d.status !== "ok" || !d.message) {
+                return; // push is off on this server: the tabs notify
+            }
+            var key = base64UrlBytes(d.message);
+            navigator.serviceWorker.register("/push-sw.php", { scope: "/" }).then(function() {
+                return navigator.serviceWorker.ready;
+            }).then(function(reg) {
+                return reg.pushManager.getSubscription().then(function(sub) {
+                    // a subscription made with another key no longer works
+                    if (sub && !sameKey(sub.options && sub.options.applicationServerKey, key)) {
+                        return sub.unsubscribe().then(function() { return null; });
+                    }
+                    return sub;
+                }).then(function(sub) {
+                    return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+                });
+            }).then(function(sub) {
+                var json = sub.toJSON();
+                pushRequest("add", { endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth }).done(function(r) {
+                    pushActive = !!(r && r.status === "ok");
+                });
+            }).catch(function() {
+                // refused or unsupported: the tabs notify
+            });
+        });
     }
 
     function desktopNotifyChoice() {
@@ -101,9 +182,15 @@
             then(permission);
         };
         // older Safari only takes a callback, the others return a promise
-        var p = Notification.requestPermission(done);
+        var asked = false, once = function(permission) {
+            if (!asked) {
+                asked = true;
+                done(permission);
+            }
+        };
+        var p = Notification.requestPermission(once);
         if (p && typeof p.then === "function") {
-            p.then(done);
+            p.then(once);
         }
     }
 
@@ -135,6 +222,7 @@
         } catch (ignore) {
             // storage disabled: the choice can't be remembered
         }
+        syncPush(on);
     }
 
     // Settings > Themes: the checkbox asks for the permission (it needs a user gesture).
@@ -186,7 +274,8 @@
             }
             // "away": another tab, or another window in front of this one
             var away = document.hidden || !document.hasFocus();
-            if (!ready[kind] || !(counter > prev) || !away || !desktopNotifyOn()) {
+            // with push, the service worker notifies
+            if (!ready[kind] || !(counter > prev) || !away || !desktopNotifyOn() || pushActive) {
                 return;
             }
             // several open tabs see the same new count: the first one to see it notifies
@@ -478,6 +567,9 @@
         if (typeof N !== "undefined" && N.isLoggedIn()) {
             watchCounters();
             inviteDesktopNotify();
+            if (desktopNotifyOn()) {
+                syncPush(true);
+            }
             // the invitation waits for the cookie notice to be dismissed
             $(document).on("click", "#cookieChoiceDismiss", function() {
                 setTimeout(inviteDesktopNotify, 0);
