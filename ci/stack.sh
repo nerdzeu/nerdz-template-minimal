@@ -3,10 +3,11 @@
 #
 #   ci/stack.sh up     build (or refresh) and start the stack
 #   ci/stack.sh down   stop and remove the containers
-#   ci/stack.sh logs   print the PHP error log (logpath: where it is)
+#   ci/stack.sh logs   print the PHP error log and the site's one (logpath: where they are)
 #
 # Everything comes from public sources: nerdz.eu (git), the database schema
-# (nerdzeu/docker), the PHP image the site runs in production (nerdzeu/docker-php).
+# (nerdzeu/docker) with the migrations production has (nerdzeu/nerdz-api, db/migrations),
+# the PHP image the site runs in production (nerdzeu/docker-php).
 # Pages are served by `php -S` behind Caddy, because the site always builds https:// URLs.
 # The template is mounted as template 1 (the test user's choice) and as template 0
 # (what guests get), so both logged-in and guest pages render with it.
@@ -15,6 +16,7 @@
 #   NERDZ_SRC          use this nerdz.eu checkout instead of cloning one
 #   NERDZ_REF          nerdz.eu branch to clone (default: master)
 #   NERDZ_DOCKER_REF   nerdzeu/docker branch for the schema (default: master)
+#   NERDZ_API_REF      nerdzeu/nerdz-api branch for the migrations (default: master)
 #   NERDZ_CI_DIR       work directory (default: ~/.cache/nerdz-template-ci)
 #   NERDZ_CI_PG_PORT / NERDZ_CI_PHP_PORT / NERDZ_CI_TLS_PORT  (55432 / 58080 / 58443)
 set -euo pipefail
@@ -27,7 +29,8 @@ PHP_PORT=${NERDZ_CI_PHP_PORT:-58080}
 TLS_PORT=${NERDZ_CI_TLS_PORT:-58443}
 NERDZ_REF=${NERDZ_REF:-master}
 DOCKER_REF=${NERDZ_DOCKER_REF:-master}
-PHP_IMAGE=${NERDZ_PHP_IMAGE:-nerdzeu/docker-php:1.2.1}
+API_REF=${NERDZ_API_REF:-master}
+PHP_IMAGE=${NERDZ_PHP_IMAGE:-nerdzeu/docker-php:1.3.0}
 PG_IMAGE=postgres:16
 CADDY_IMAGE=caddy:2
 NAME=nerdz-tplci
@@ -58,14 +61,16 @@ source_tree() {
 
 composer_install() {
     # dependencies are installed into the work directory and mounted over class/vendor:
-    # always fresh for this composer.json, and a checkout's own vendor/ is never used or touched
+    # always fresh for this composer.json and composer.lock (the versions production runs),
+    # and a checkout's own vendor/ is never used or touched
     local d="$WORK/composer"
-    if [ -f "$d/class/vendor/autoload.php" ] && cmp -s "$NERDZ/composer.json" "$d/composer.json"; then
+    if [ -f "$d/class/vendor/autoload.php" ] && cmp -s "$NERDZ/composer.json" "$d/composer.json" &&
+        cmp -s "$NERDZ/composer.lock" "$d/composer.lock"; then
         return
     fi
     log "composer install"
     rm -rf "$d" && mkdir -p "$d"
-    cp "$NERDZ/composer.json" "$d/"
+    cp "$NERDZ/composer.json" "$NERDZ/composer.lock" "$d/"
     docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -v "$d:/app" -w /app composer:2 \
         install --no-dev --no-interaction --no-progress --ignore-platform-reqs >&2
 }
@@ -97,12 +102,19 @@ start_postgres() {
         fi
         sleep 1
     done
-    log "loading schema (nerdzeu/docker@$DOCKER_REF) and seed"
+    log "loading schema (nerdzeu/docker@$DOCKER_REF), migrations (nerdzeu/nerdz-api@$API_REF) and seed"
     curl -fsSL "https://raw.githubusercontent.com/nerdzeu/docker/$DOCKER_REF/postgres/init/create/schema.pgsql" -o "$WORK/schema.pgsql"
     # same layout as production: the schema is owned by postgres, the site connects as nerdz
     local psql=(docker exec -i "$NAME-pg" psql -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p "$PG_PORT")
     "${psql[@]}" -U postgres -c "CREATE ROLE nerdz LOGIN PASSWORD 'nerdz'" -c "CREATE DATABASE nerdz OWNER nerdz" >/dev/null
     "${psql[@]}" -U postgres -d nerdz < "$WORK/schema.pgsql" >/dev/null
+    # the schema is the base: production also has the API's migrations, which the site uses
+    rm -rf "$WORK/nerdz-api"
+    git clone -q --depth 1 --branch "$API_REF" --filter=blob:none --sparse https://github.com/nerdzeu/nerdz-api.git "$WORK/nerdz-api"
+    git -C "$WORK/nerdz-api" sparse-checkout set db/migrations
+    for migration in "$WORK"/nerdz-api/db/migrations/*.sql; do
+        "${psql[@]}" -U postgres -d nerdz < "$migration" >/dev/null
+    done
     "${psql[@]}" -U postgres -d nerdz -c "GRANT ALL ON SCHEMA public TO nerdz" \
         -c "GRANT ALL ON ALL TABLES IN SCHEMA public TO nerdz" -c "GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO nerdz" >/dev/null
     PGPASSWORD=nerdz "${psql[@]}" -U nerdz -d nerdz < "$CI_DIR/seed.sql" >/dev/null
@@ -112,6 +124,9 @@ start_php() {
     log "starting php ($PHP_IMAGE) on :$PHP_PORT"
     mkdir -p "$WORK/logs" "$NERDZ/tpl/0" "$NERDZ/tpl/1"
     : > "$WORK/logs/php.log"
+    # the site's own error log (System::dumpError: database errors and the like), kept
+    # out of the checkout and checked like the PHP one
+    : > "$WORK/logs/site-error.log"
     # minified files are generated (and gitignored): start from none, so nothing stale is served
     find "$TPL_DIR" -path "$TPL_DIR/node_modules" -prune -o \( -name '*.jsmin.js' -o -name '*.cssmin.css' \) -type f -print0 | xargs -0r rm -f
     # empty the caches (template minification markers, compiled templates) but keep the folders
@@ -133,6 +148,7 @@ start_php() {
         -v "$CI_DIR/php.ini:/usr/local/etc/php/conf.d/zz-ci.ini:ro" \
         -v "$CI_DIR/router.php:/router.php:ro" \
         -v "$WORK/logs:/logs" \
+        -v "$WORK/logs/site-error.log:/srv/http/nerdz.eu/data/error.log" \
         "$PHP_IMAGE" php -S "127.0.0.1:$PHP_PORT" -t /srv/http/nerdz.eu /router.php >/dev/null
 }
 
@@ -185,7 +201,7 @@ up() {
 case "${1:-}" in
     up) up ;;
     down) down ;;
-    logs) cat "$WORK/logs/php.log" ;;
-    logpath) echo "$WORK/logs/php.log" ;;
+    logs) for f in php.log site-error.log; do echo "--- $f"; cat "$WORK/logs/$f"; done ;;
+    logpath) echo "$WORK/logs/php.log" "$WORK/logs/site-error.log" ;;
     *) echo "usage: $0 up|down|logs|logpath" >&2; exit 2 ;;
 esac

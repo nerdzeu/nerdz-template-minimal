@@ -40,6 +40,7 @@ The CI runs `ci/check.sh`, and so can you:
 npm ci
 ci/check.sh          # everything (Docker and Chrome or Chromium needed)
 ci/check.sh lint     # only stylelint, eslint and the template.values check
+ci/check.sh site     # only the stack, render, PHP log and HTML checks (what nerdz.eu's CI runs)
 ```
 
 `ci/check.sh` runs, failing on the first problem:
@@ -47,7 +48,7 @@ ci/check.sh lint     # only stylelint, eslint and the template.values check
 1. **stylelint** on the CSS and **eslint** on the JavaScript (the vendored jQuery plugins are skipped);
 2. a **template.values** check: it parses, and every file it names exists;
 3. a throwaway **stack** (`ci/stack.sh`): nerdz.eu cloned from GitHub, dependencies from
-   `composer install`, the schema from nerdzeu/docker plus `ci/seed.sql`, PHP in the production
+   its `composer.lock`, the schema from nerdzeu/docker plus `ci/seed.sql`, PHP in the production
    image behind Caddy for TLS. The template is served as template 1 to the test user and as
    template 0 to guests;
 4. **render** (`ci/render.mjs`): every page, as a guest and as the test user, at 1440px and 360px.
