@@ -38,6 +38,11 @@
         <input type="password" id="pref-password" name="password" autocomplete="new-password" />
         <span class="hint">{$leave_empty_pass}</span>
     </div>
+    <label for="pref-current-password">{$current_password}</label>
+    <div>
+        <input type="password" id="pref-current-password" name="current_password" autocomplete="current-password" />
+        <span class="hint">{$current_password_needed}</span>
+    </div>
     <input type="hidden" name="tok" value="{$tok_n}" />
     <span></span>
     <div class="inline"><button type="submit">{$edit}</button><span id="res" class="small light" role="status"></span></div>
