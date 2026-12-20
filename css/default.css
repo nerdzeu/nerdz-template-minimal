@@ -1181,11 +1181,17 @@ div[id^="commentlist"] > *:first-child {
     padding: calc(8px * var(--sp)) calc(12px * var(--sp));
     background: var(--quote-bg);
     border: 0;
-    border-left: 3px solid var(--border);
+    border-left: 3px solid var(--accent);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     color: var(--text);
     overflow: hidden;
 }
+
+/* a Markdown quote (> text): its paragraphs without their outer margins, quotes in quotes
+   lighter */
+blockquote.quote > :first-child { margin-top: 0; }
+blockquote.quote > :last-child { margin-bottom: 0; }
+.quote .quote, .qu_main .quote, .quote .qu_main { border-left-color: var(--muted); }
 
 /* the core emits quote gif images and inline styles: tone them down */
 .quote > span {
