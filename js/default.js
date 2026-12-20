@@ -1,7 +1,7 @@
 $(document).ready(function() {
     var loading = N.getLangData().LOADING;
     // Tab from a message being written (post, comment, private message) goes to the button that
-    // sends it, not through the toolbar in between (preview, BBCode, language): Shift+Tab from
+    // sends it, not through the toolbar in between (preview, formatting guide, language): Shift+Tab from
     // the button still reaches it. A Tab that the autocompletion used to choose a suggestion
     // (default prevented) is left alone.
     $(document).on("keydown", "textarea[name=message]", function(e) {
@@ -18,39 +18,21 @@ $(document).ready(function() {
     N.userTagInsertTpl = "[user]${username_n}[/user]";
     N.projectTagDisplayTpl = '<li><div class="follow-list-container-home">${name_n}</li>';
     N.projectTagInsertTpl = "[user]${username_n}[/user]";
+    // the tags of NERDZ that are kept with Markdown (the Formatting guide): the rest is Markdown
     var bbCodes = {
-        list: [ "s", "user", "project", "img", "b", "cur", "small", "big", "del", "u", "gist", "youtube", "yt", "m", "math", "quote", "spoiler", "url", "video", "twitter", "music", "i", {
-            name: "url=",
-            hasParam: true,
-            useQuotes: true,
-            paramDesc: "url"
-        }, {
-            name: "code",
-            hasParam: true,
-            paramDesc: "lang"
-        }, {
-            name: "wiki",
-            hasParam: true,
-            paramDesc: "lang"
-        }, {
-            name: "quote=",
-            hasParam: true
+        list: [ "user", "project", "m", "math", {
+            name: "spoiler",
+            isBlock: true
         }, {
             name: "spoiler=",
             hasParam: true,
+            isBlock: true,
             paramDesc: "label"
         }, {
-            name: "hr",
+            name: "wat",
             isEmpty: true
         } ],
         byName: function(search) {
-            if (search === "yt" || search === "youtube") {
-                return "video";
-            } else {
-                if (search == "s") {
-                    return "del";
-                }
-            }
             for (var i = 0; i < this.list.length; i++) {
                 if (typeof this.list[i] === "object" && this.list[i].name === search || this.list[i] === search) {
                     return this.list[i];
@@ -190,7 +172,7 @@ $(document).ready(function() {
             }
         });
     });
-    var wrongPages = [ "/bbcode.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
+    var wrongPages = [ "/formatting.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
     if ($.inArray(location.pathname, wrongPages) != -1) {
         $("#footersearch").hide();
     }
@@ -359,7 +341,13 @@ $(document).ready(function() {
                             indch = "]";
                         }
                         what += "]";
-                        if (!bbcode.isEmpty) {
+                        if (bbcode.isBlock) {
+                            // a block: its tags on lines of their own
+                            what += "\n\n[/" + name + "]";
+                            if (!bbcode.hasParam) {
+                                indch = "\n";
+                            }
+                        } else if (!bbcode.isEmpty) {
                             what += "[/" + name + "]";
                         }
                     }
@@ -1030,7 +1018,7 @@ $(document).ready(function() {
             return '<form class="edit-form" id="' + fid + '" data-' + type + '="' + id + '">' +
                 '<textarea id="' + fid + 'abc" autofocus rows="6">' + message + "</textarea>" +
                 '<div class="form-actions">' +
-                '<a class="linkbtn" href="/bbcode.php" target="_blank" rel="noopener">BBCode</a>' +
+                '<a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">' + N.getLangData().FORMATTING + '</a>' +
                 '<span class="spacer"></span>' +
                 '<button type="button" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" +
                 '<input type="submit" value="' + N.getLangData().EDIT + '" />' +
