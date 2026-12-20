@@ -1171,7 +1171,7 @@ div[id^="commentlist"] > *:first-child {
     font-weight: 600;
 }
 
-/* --------------------------------------------------- bbcode output */
+/* --------------------------------------------------- message output */
 .nerdz_message br, .nerdz_comments br {
     clear: none;
 }
@@ -2531,3 +2531,9 @@ button.danger, button[type="submit"].danger {
 #MathJax_Message {
     display: none;
 }
+
+/* --------------------------------------------------- the formatting guide */
+table.formatting { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+table.formatting th, table.formatting td { border: 1px solid rgba(128, 128, 128, .35); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.formatting td:first-child { width: 45%; }
+table.formatting pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
