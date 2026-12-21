@@ -20,5 +20,6 @@
     "CREATE_PROJECT": "Create a project",
     "BROWSER_NOTIFICATIONS_ASK": "Get a notification from your browser when you have new notifications or private messages?",
     "BROWSER_NOTIFICATIONS_ENABLE": "Enable",
-    "BROWSER_NOTIFICATIONS_LATER": "Not now"
+    "BROWSER_NOTIFICATIONS_LATER": "Not now",
+    "MATCHING_COMMENTS": "Comments that match"
 }

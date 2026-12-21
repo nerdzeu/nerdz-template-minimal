@@ -20,5 +20,6 @@
     "CREATE_PROJECT": "Stvori projekt",
     "BROWSER_NOTIFICATIONS_ASK": "Želiš li obavijest preglednika kada imaš nove obavijesti ili privatne poruke?",
     "BROWSER_NOTIFICATIONS_ENABLE": "Uključi",
-    "BROWSER_NOTIFICATIONS_LATER": "Ne sada"
+    "BROWSER_NOTIFICATIONS_LATER": "Ne sada",
+    "MATCHING_COMMENTS": "Komentari koji odgovaraju"
 }

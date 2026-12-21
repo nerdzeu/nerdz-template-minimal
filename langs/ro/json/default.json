@@ -20,5 +20,6 @@
     "CREATE_PROJECT": "Creează un proiect",
     "BROWSER_NOTIFICATIONS_ASK": "Vrei să primești o notificare de la browser când ai notificări sau mesaje private noi?",
     "BROWSER_NOTIFICATIONS_ENABLE": "Activează",
-    "BROWSER_NOTIFICATIONS_LATER": "Nu acum"
+    "BROWSER_NOTIFICATIONS_LATER": "Nu acum",
+    "MATCHING_COMMENTS": "Comentarii care se potrivesc"
 }

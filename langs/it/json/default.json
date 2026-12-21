@@ -20,5 +20,6 @@
     "CREATE_PROJECT": "Crea un progetto",
     "BROWSER_NOTIFICATIONS_ASK": "Vuoi ricevere una notifica dal browser quando hai nuove notifiche o messaggi privati?",
     "BROWSER_NOTIFICATIONS_ENABLE": "Attiva",
-    "BROWSER_NOTIFICATIONS_LATER": "Non ora"
+    "BROWSER_NOTIFICATIONS_LATER": "Non ora",
+    "MATCHING_COMMENTS": "Commenti che corrispondono"
 }

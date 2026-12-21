@@ -41,6 +41,19 @@
             {if="$value.canshowbookmark_b"}{if="$value.bookmark_b"}<img class="unbookmark" data-hpid="{$value.hpid_n}" src="images/unbookmark.svg" alt="Unbookmark" title="Unbookmark" width="30" height="30" />{else}<img class="bookmark" data-hpid="{$value.hpid_n}" src="images/bookmark.svg" alt="Bookmark" title="Bookmark" width="30" height="30" />{/if}{/if}
         </div>
     </div>
+    {if="!empty($value.matchedcomments_a)"}
+    <ul class="matched-comments" aria-label="{$matching_comments}">
+        {loop="value.matchedcomments_a"}
+        <li class="matched-comment">
+            <div class="nerdz_from">
+                <a href="/{$value.from4link_n}" class="post-avatar" tabindex="-1" aria-hidden="true"><img src="{$value.gravatarurl_n}&amp;s=64#" alt="" class="avatar" width="24" height="24" loading="lazy" /></a><a href="/{$value.from4link_n}">{$value.from_n}</a>
+                <span class="nerdz_date"><a href="{$value.link_n}" title="{$matching_comments}">{$value.date_n} {$value.time_n}</a></span>
+            </div>
+            <div class="nerdz_comments">{$value.message_n}</div>
+        </li>
+        {/loop}
+    </ul>
+    {/if}
     <div id="commentlist{$value.hpid_n}p"></div>
 </div>
 {/loop}
