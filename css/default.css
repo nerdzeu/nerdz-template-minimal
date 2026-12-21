@@ -1109,6 +1109,39 @@ div[id^="commentlist"] > *:first-child {
     min-width: 0;
 }
 
+/* search results: the comments of the post that match */
+.matched-comments {
+    margin: calc(8px * var(--sp)) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.matched-comment {
+    margin-top: calc(6px * var(--sp));
+    padding: calc(8px * var(--sp)) calc(12px * var(--sp));
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    min-width: 0;
+}
+
+.matched-comment .nerdz_from {
+    display: flex;
+    align-items: center;
+    gap: calc(6px * var(--sp));
+    margin-bottom: calc(2px * var(--sp));
+    font-size: .92em;
+}
+
+.matched-comment .avatar {
+    width: 24px;
+    height: 24px;
+}
+
+.matched-comment .nerdz_date {
+    margin-left: auto;
+}
+
 .singlecomment .nerdz_date img {
     width: 24px;
     height: 24px;

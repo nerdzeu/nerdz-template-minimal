@@ -20,5 +20,6 @@
     "CREATE_PROJECT": "Ein Projekt erstellen",
     "BROWSER_NOTIFICATIONS_ASK": "Möchtest du eine Browser-Benachrichtigung erhalten, wenn du neue Benachrichtigungen oder private Nachrichten hast?",
     "BROWSER_NOTIFICATIONS_ENABLE": "Aktivieren",
-    "BROWSER_NOTIFICATIONS_LATER": "Nicht jetzt"
+    "BROWSER_NOTIFICATIONS_LATER": "Nicht jetzt",
+    "MATCHING_COMMENTS": "Passende Kommentare"
 }
