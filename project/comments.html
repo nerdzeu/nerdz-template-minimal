@@ -35,6 +35,9 @@
         <textarea id="commentto{$hpid_n}p" name="message" placeholder="{$nerdz_it}…" aria-label="{$comments}"></textarea>
         <div class="form-actions">
             <a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
+            {if="$media_b"}
+            <button type="button" class="linkbtn media-upload" data-refto="#commentto{$hpid_n}p">{$upload}</button>
+            {/if}
             <span class="spacer"></span>
             <button type="button" class="preview" data-refto="#commentto{$hpid_n}p">{$preview}</button>
             <input type="submit" value="{$nerdz_it}" />

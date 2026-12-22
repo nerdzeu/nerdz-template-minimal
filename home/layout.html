@@ -44,6 +44,12 @@
                     <li><a href="/bookmarks.php?project=1">{$projects}</a></li>
                 </ul>
             </div>
+            {if="$media_b"}
+            <div class="item">
+                <span class="rightarrow-home spacer"></span>
+                <a href="/media.php">{$media}</a>
+            </div>
+            {/if}
             <div class="item">
                 <a class="rightarrow-home" href="#" aria-label="{$information}"></a>
                 <a href="/information.php">{$about_nerdz}</a>
