@@ -4,7 +4,7 @@
         <div class="composer-bar">
             <button type="button" class="linkbtn preview" data-refto="#frmtxt">{$preview}</button>
             <a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
-            {if="$media_b"}
+            {if="!empty($media_b)"}
             <button type="button" class="linkbtn media-upload" data-refto="#frmtxt">{$upload}</button>
             {/if}
             <select name="lang" aria-label="{$language}">
