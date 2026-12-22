@@ -1019,6 +1019,7 @@ $(document).ready(function() {
                 '<textarea id="' + fid + 'abc" autofocus rows="6">' + message + "</textarea>" +
                 '<div class="form-actions">' +
                 '<a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">' + N.getLangData().FORMATTING + '</a>' +
+                (N.media && N.media.enabled() ? '<button type="button" class="linkbtn media-upload" data-refto="#' + fid + 'abc">' + N.getLangData().UPLOAD + '</button>' : '') +
                 '<span class="spacer"></span>' +
                 '<button type="button" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" +
                 '<input type="submit" value="' + N.getLangData().EDIT + '" />' +

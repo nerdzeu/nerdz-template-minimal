@@ -5,6 +5,9 @@
     <textarea rows="6" name="message" id="message"></textarea>
     <div class="full form-actions">
         <a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
+        {if="!empty($media_b)"}
+        <button type="button" class="linkbtn media-upload" data-refto="#message">{$upload}</button>
+        {/if}
         <span id="res"></span>
         <span class="spacer"></span>
         <button type="button" class="preview" data-refto="#message">{$preview}</button>
