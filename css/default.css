@@ -2011,6 +2011,11 @@ th[id]:not(:empty) {
     color: var(--text);
 }
 
+/* the version and the commit that run (the footer's), on a line of their own */
+.side-footer .side-version {
+    flex-basis: 100%;
+}
+
 /* invitation to turn on browser notifications (minimal.js), where the cookie notice goes */
 #notify-invite {
     position: fixed;
