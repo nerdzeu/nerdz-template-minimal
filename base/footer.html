@@ -1,6 +1,7 @@
 <footer id="footer_main">
     <div class="footer-inner">
         <span>NERDZ</span>
+        {if="!empty($commit_n)"}<span class="footer-version">{if="!empty($version_n)"}<a href="{$versionurl_n}" title="Changelog">v{$version_n}</a> · {/if}<a href="{$commiturl_n}" title="Commit">{$commit_n}</a></span>{/if}
         <a href="/information.php">{$about_nerdz}</a>
         <a href="/stats.php">{$stats}</a>
         <a href="/faq.php">F.A.Q.</a>
