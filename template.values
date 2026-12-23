@@ -40,6 +40,7 @@
         } ],
         "share": "js/share.js",
         "verify": "js/verify.js",
+        "unsubscribe": "js/unsubscribe.js",
         "search": [ "js/search.js", {
             "lang": [ "ERROR" ]
         } ]

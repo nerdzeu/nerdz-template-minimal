@@ -33,6 +33,11 @@
             {loop="timezones_a"}<option value="{$value}"{if="$value == $timezone_n"} selected{/if}>{$value}</option>{/loop}
         </select>
     </div>
+    <span class="label">{$announcements_email}</span>
+    <div>
+        <input type="hidden" name="announcements_field" value="1" />
+        <label class="check"><input type="checkbox" id="pref-announcements" name="announcements" value="1"{if="!empty($announcements_b)"} checked{/if} /> {$announcements_email_hint}</label>
+    </div>
     <label for="pref-password">{$password}</label>
     <div>
         <input type="password" id="pref-password" name="password" autocomplete="new-password" />
