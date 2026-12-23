@@ -27,6 +27,7 @@
                 <a href="/{$username4link_n}following"><strong>{$following_n}</strong>Following</a>
                 <a href="/{$username4link_n}followers"><strong>{$followers_n}</strong>Followers</a>
                 <a href="/{$username4link_n}friends"><strong>{$friends_n}</strong>Friends</a>
+                <a href="/{$username4link_n}media"{if="$mediatab_b"} aria-current="page"{/if}><strong>{$mediacount_n}</strong>{$media}</a>
             </div>
             <div class="profile-actions">
                 <button type="button" class="extra-toggle" aria-expanded="false">{$about_me}</button>
@@ -51,7 +52,6 @@
                 </dl>
                 <hr />
                 <div class="side-links">
-                    <a href="/{$username4link_n}media">{$media}</a>
                     <a href="/{$username4link_n}interactions">{$interactions}</a>
                 </div>
             </div>

@@ -1561,7 +1561,7 @@ span.nerdz-code-wrapper code.prettyprint {
 
 .profile-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: calc(4px * var(--sp));
     margin: calc(14px * var(--sp)) 0 0;
     padding: calc(12px * var(--sp)) 0 0;
@@ -1580,6 +1580,14 @@ span.nerdz-code-wrapper code.prettyprint {
 .profile-stats a strong {
     color: var(--text);
     font-size: 1.15rem;
+}
+
+.profile-stats a[aria-current="page"] {
+    background: var(--accent-soft);
+}
+
+.profile-stats a[aria-current="page"] strong {
+    color: var(--accent);
 }
 
 .profile-stats a:hover {
