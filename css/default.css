@@ -2577,8 +2577,9 @@ table.formatting th, table.formatting td { border: 1px solid rgb(128 128 128 / 3
 table.formatting td:first-child { width: 45%; }
 table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* media.php: the user's images and videos (N.media in the site's jclass.js) */
-#media-manager { padding: 16px; }
+/* /user.media: the user's images and videos (N.media in the site's jclass.js manages one's own) */
+.media-tab { padding: 16px; }
+.media-head { font-size: 1.15em; margin: 0 0 12px; }
 #media-manager.media-dragging { outline: 2px dashed var(--accent); outline-offset: -6px; background: var(--accent-soft); }
 .media-drop { text-align: center; padding: 12px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
 .media-drop p { margin: 4px 0; }
