@@ -6,8 +6,10 @@
         <div class="pm-meta">
             <span class="nerdz_from"><a href="/{$value.from4link_n}" data-fromid="{$value.fromid_n}">{$value.from_n}</a></span>
             <span class="nerdz_date"><time data-timestamp="{intval($value.timestamp_n)}">{if="date('dmy',time()) != date('dmy', intval($value.timestamp_n))"}{$value.date_n}{else}{$value.time_n}{/if}</time></span>
+            {if="isset($value.thumbs_n)"}<span class="thumbs"><span class="thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}">{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span> <span class="nerdz_thumbs pm" data-refto="{$value.pmid_n}"><a class="vote up{if="$value.uthumb_n == 1"} voted{/if}" title="+1">&#9650;</a> <a class="vote down{if="$value.uthumb_n == -1"} voted{/if}" title="-1">&#9660;</a></span></span>{/if}
         </div>
         <div class="nerdz_message">{$value.message_n}</div>
+        {if="!empty($value.reactions_n)"}{$value.reactions_n}{/if}
     </div>
 {/loop}
 {if="$showform_b"}

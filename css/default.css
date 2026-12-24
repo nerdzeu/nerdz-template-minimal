@@ -2701,3 +2701,30 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .media-actions { display: flex; justify-content: space-between; padding: 0 8px 8px; font-size: .85em; }
 .media-actions .media-delete { color: var(--bad); }
 .media-more-wrap { text-align: center; margin: 16px 0 0; }
+
+/* --------------------------------------------------- the reactions (N.reactions in the site's jclass.js) */
+.reactions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0; }
+.reaction, .reaction-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 22px; min-height: 0; margin: 0; padding: 0 6px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--muted); font: inherit; font-size: 11px; line-height: 1; cursor: pointer; }
+.reaction:hover:enabled, .reaction-add:hover { border-color: var(--accent); }
+.reaction.mine { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.reaction:disabled { cursor: default; opacity: 1; }
+.reaction picture { display: contents; }
+.reaction img { display: block; width: auto; height: 16px; max-width: 40px; margin: 0; object-fit: contain; }
+.reaction b { font-weight: 600; }
+.reaction-add { padding: 0 3px; border-color: transparent; background: none; }
+.reaction-add svg { width: 15px; height: 15px; }
+.singlecomment > .reactions { grid-column: 2; margin-top: 0; } /* under the text: the first column is of the avatar */
+#conversation .reactions { margin-top: 4px; }
+#conversation .mine .reactions { justify-content: flex-end; }
+.reaction-picker { position: absolute; z-index: 1000; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; width: 260px; max-width: calc(100vw - 16px); padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / 25%); }
+.reaction-picker .reaction-search, .reaction-picker .reaction-upload { box-sizing: border-box; width: 100%; min-height: 0; margin: 0; padding: 5px 10px; font-size: 13px; }
+.reaction-picker p { margin: 0; font-size: .85em; color: var(--muted); }
+.reaction-picker .reaction-status:empty { display: none; }
+.reaction-picker .reaction-status.error { color: var(--bad); }
+.reaction-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); gap: 2px; max-height: 170px; overflow-y: auto; }
+.reaction-grid .reaction-none { grid-column: 1 / -1; padding: 8px 0; }
+.reaction-item { position: relative; }
+.reaction-choose { display: flex; align-items: center; justify-content: center; width: 100%; height: 32px; min-height: 0; margin: 0; padding: 4px; border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
+.reaction-choose:hover, .reaction-choose:focus-visible { background: var(--accent-soft); }
+.reaction-choose img { display: block; width: auto; height: 22px; max-width: 100%; object-fit: contain; }
+.reaction-delete { position: absolute; top: 0; right: 0; width: 14px; height: 14px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--bad); font-size: 11px; line-height: 1; cursor: pointer; }
