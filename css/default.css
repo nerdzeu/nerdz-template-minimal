@@ -1507,7 +1507,7 @@ span.nerdz-code-wrapper code.prettyprint {
     text-align: center;
 }
 
-.profile-card .avatar-xl {
+.profile-card .avatar-xl, .avatar-settings .avatar-xl {
     display: block;
     width: 112px;
     height: 112px;
@@ -1515,6 +1515,81 @@ span.nerdz-code-wrapper code.prettyprint {
     border-radius: 50%;
     object-fit: cover;
     background: var(--surface-2);
+}
+
+/* the user's profile picture, on their own profile and in the settings: N.media (the core's
+   jclass.js) handles its buttons */
+.avatar-box {
+    position: relative;
+}
+
+.profile-card .avatar-box {
+    width: 112px;
+    margin: 0 auto;
+}
+
+.avatar-edit {
+    position: absolute;
+    right: 0;
+    top: 80px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.avatar-menu {
+    position: absolute;
+    z-index: 20;
+    top: 116px;
+    left: 50%;
+    display: grid;
+    gap: calc(6px * var(--sp));
+    width: 200px;
+    padding: calc(8px * var(--sp));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+    transform: translateX(-50%);
+}
+
+.avatar-menu[hidden], .avatar-remove[hidden], .avatar-status:empty {
+    display: none;
+}
+
+.avatar-status {
+    overflow-wrap: anywhere;
+}
+
+.avatar-settings {
+    display: flex;
+    gap: calc(16px * var(--sp));
+    align-items: center;
+    margin-bottom: calc(16px * var(--sp));
+}
+
+.avatar-settings .avatar-xl {
+    flex: none;
+    margin: 0;
+}
+
+.avatar-settings .title {
+    padding: 0;
+}
+
+.avatar-settings .inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--sp));
+    align-items: center;
+    margin: calc(6px * var(--sp)) 0;
 }
 
 .project .profile-card .avatar-xl {
@@ -2297,11 +2372,28 @@ th[id]:not(:empty) {
         text-align: left;
     }
 
+    .profile-card .avatar-box {
+        grid-row: span 3;
+        width: 72px;
+        margin: 0;
+    }
+
     .profile-card .avatar-xl {
         grid-row: span 3;
         width: 72px;
         height: 72px;
         margin: 0;
+    }
+
+    .profile-card .avatar-edit {
+        right: -8px;
+        top: 46px;
+    }
+
+    .profile-card .avatar-menu {
+        top: 82px;
+        left: 0;
+        transform: none;
     }
 
     .profile-card .profile-actions, .profile-card .profile-stats {

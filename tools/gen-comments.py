@@ -16,7 +16,7 @@ TPL = '''{if="$needmorebtn_b"}
 {/if}
 {loop="list_a"}
 <div id="{$value.uid_n}" data-hcid="{$value.hcid_n}" class="singlecomment">
-    <a href="/{$value.from4link_n}" aria-label="{$value.from_n}"><img src="{$value.gravatarurl_n}&amp;s=64#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
+    <a href="/{$value.from4link_n}" aria-label="{$value.from_n}"><img src="{$value.avatar64_n}#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
     <div class="nerdz_from">
         <a href="/{$value.from4link_n}">{$value.from_n}</a>
         <span class="nerdz_date">
@@ -45,7 +45,7 @@ TPL = '''{if="$needmorebtn_b"}
 '''
 
 FORM = '''<div class="comment-form">
-    <a href="/{$currentuserprofile_n}" aria-label="{$currentusername_n}"><img src="{$currentusergravatar_n}&amp;s=64#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
+    <a href="/{$currentuserprofile_n}" aria-label="{$currentusername_n}"><img src="{$currentuseravatar64_n}#" alt="" class="avatar" height="32" width="32" onerror="this.src = '{$onerrorimgurl_n}'" /></a>
     <form class="frmcomment" data-hpid="{$hpid_n}">
         <textarea id="commentto{$hpid_n}@S@" name="message" placeholder="{$nerdz_it}…" aria-label="{$comments}"></textarea>
         <div class="form-actions">

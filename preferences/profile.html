@@ -1,4 +1,16 @@
 <p class="light">{$profile_descr}</p>
+{if="!empty($canchangeavatar_b)"}<div class="avatar-box avatar-settings">
+    <img src="{$avatar256_n}#" alt="{$avatar}" class="avatar-xl" width="112" height="112" />
+    <div>
+        <div class="title">{$avatar}</div>
+        <div class="inline">
+            <button type="button" class="avatar-upload">{$avatar_change}</button>
+            <button type="button" class="avatar-remove"{if="$avatardefault_b"} hidden{/if}>{$avatar_remove}</button>
+            <span class="avatar-status small" role="status"></span>
+        </div>
+        <span class="hint">{$avatarhint_n}</span>
+    </div>
+</div>{/if}
 <form id="edprofrm" class="form-grid">
     <label for="pref-interests">{$interests}</label>
     <div>
