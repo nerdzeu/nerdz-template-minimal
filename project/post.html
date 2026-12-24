@@ -33,6 +33,7 @@
             </div>{/if}
             {$message_n}
         </div>
+        {if="!empty($reactions_n)"}{$reactions_n}{/if}
         <div class="post-actions">
             <a class="showcomments" data-hpid="{$hpid_n}" data-refto="commentlist{$hpid_n}p">{$comments} ({$postcomments_n})</a>
             {if="$canshowlock_b"}{if="$lock_b"}<img class="imglocked" data-hpid="{$hpid_n}" src="images/lock.svg" alt="{$recv_notify}" title="{$recv_notify}" width="30" height="30" />{else}<img class="imgunlocked" data-hpid="{$hpid_n}" src="images/unlock.svg" alt="{$not_recv_notify}" title="{$not_recv_notify}" width="30" height="30" />{/if}{/if}
