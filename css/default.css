@@ -917,7 +917,9 @@ input[type="checkbox"], input[type="radio"] {
 
 .vote.up.voted { color: var(--good) !important; }
 .vote.down.voted { color: var(--bad) !important; }
-.thumbs-counter { font-weight: 600; min-width: 1ch; text-align: right; }
+.thumbs-counter { min-width: 1ch; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: right; }
+button.thumbs-counter { cursor: pointer; }
+button.thumbs-counter:hover { text-decoration: underline; }
 .nerdz_thumbsNumPos { color: var(--good); }
 .nerdz_thumbsNumNeg { color: var(--bad); }
 
@@ -2728,3 +2730,17 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .reaction-choose:hover, .reaction-choose:focus-visible { background: var(--accent-soft); }
 .reaction-choose img { display: block; width: auto; height: 22px; max-width: 100%; object-fit: contain; }
 .reaction-delete { position: absolute; top: 0; right: 0; width: 14px; height: 14px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--bad); font-size: 11px; line-height: 1; cursor: pointer; }
+.reaction-inline { width: auto; height: 1.6em; max-width: 5em; margin: 0; vertical-align: middle; object-fit: contain; } /* :name: in a message */
+
+/* --------------------------------------------------- who voted (N.votes in the site's jclass.js) */
+.votes-dialog { box-sizing: border-box; width: 300px; max-width: calc(100vw - 32px); max-height: 70vh; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / 25%); }
+.votes-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+.votes-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.votes-close { min-height: 0; margin: 0; padding: 0 6px; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.votes-dialog p { margin: 0; color: var(--muted); }
+.votes-dialog ul { margin: 0; padding: 0; list-style: none; }
+.votes-dialog li { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.votes-dialog li a { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.votes-dialog li img { flex: none; border-radius: 50%; }
+.votes-dialog .up { color: var(--good); }
+.votes-dialog .down { color: var(--bad); }
