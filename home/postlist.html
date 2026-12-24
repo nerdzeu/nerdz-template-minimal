@@ -8,7 +8,7 @@
             <time>{if="date('dmy',time()) != date('dmy', intval($value.timestamp_n))"}{$value.date_n}{else}{$value.time_n}{/if}</time>
             <span class="thumbs">
                 <span class="sep">·</span>
-                <span class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>
+                <button type="button" title="{$votes_who}" class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</button>
                 <span class="nerdz_thumbs" data-refto="{$value.hpid_n}">
                     <a class='vote up{if="$value.uthumb_n == 1"} voted{/if}' title="+1">&#9650;</a>
                     <a class='vote down{if="$value.uthumb_n ==-1"} voted{/if}' title="-1">&#9660;</a>

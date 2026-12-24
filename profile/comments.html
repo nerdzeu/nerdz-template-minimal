@@ -13,7 +13,7 @@
             <span class="revisions">{if="$value.revisions_n > 0"}<span title="{$number_of_modifications}: {$value.revisions_n}" class="oldrev comment" data-refto="{$value.uid_n}" data-revisions="{$value.revisions_n}" data-hcid="{$value.hcid_n}">&#9664;</span>{/if}</span>
             <a href="#{$value.uid_n}" title="Permalink" data-refto="post{$value.hpid_n}" id="nd{$value.uid_n}{$value.hcid_n}">{$value.date_n} {$value.time_n}</a>
             <span class="thumbs">
-                <span class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>
+                <button type="button" title="{$votes_who}" class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</button>
                 <span class="nerdz_thumbs comment" data-refto="{$value.hcid_n}">
                     <a class='vote up{if="$value.uthumb_n == 1"} voted{/if}' title="+1">&#9650;</a>
                     <a class='vote down{if="$value.uthumb_n ==-1"} voted{/if}' title="-1">&#9660;</a>

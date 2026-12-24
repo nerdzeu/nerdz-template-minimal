@@ -109,7 +109,10 @@ $(document).ready(function() {
             // the server reads every notification about the post: so does the list
             (hpid ? l.find(".notification.unread[data-hpid='" + hpid + "']").filter(function() {
                 return /project/.test($(this).data("type")) == project;
-            }) : $row).removeClass("unread");
+            }) : l.find(".notification.unread").filter(function() {
+                // the reactions of a user to the private messages are read together
+                return $(this).data("type") == $row.data("type") && $(this).data("from") == $row.data("from") && $(this).data("to") == $row.data("to");
+            })).removeClass("unread");
             if (!l.find(".notification.unread").length) {
                 l.find(".notify-head").remove();
             }
@@ -127,7 +130,7 @@ $(document).ready(function() {
             setTimeout(go, 1500);
         }
         function follow(href) {
-            if (href == window.location.pathname + window.location.hash) {
+            if (href == window.location.pathname + window.location.search + window.location.hash) {
                 location.reload();
             } else {
                 location.href = href;
@@ -406,7 +409,7 @@ $(document).ready(function() {
                 remoteFilter: window.interactiveRemoteFilter("projects"),
                 beforeInsert: window.interactiveBeforeInsert("projects")
             }
-        }).on("inserted.atwho", function(e, $li) {
+        }).atwho(N.reactions.atwho).on("inserted.atwho", function(e, $li) {
             var str = $li.data("final"), $me = $(this), pos = $me.caret("pos"), v = $me.val(), index;
             $me.val(v.substr(0, pos - 1) + v.substr(pos));
             if (!$li.data("final")) {
