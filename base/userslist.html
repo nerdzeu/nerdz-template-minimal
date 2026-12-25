@@ -4,12 +4,25 @@
             <h1>{if="$type_n == 'friends'"}{$friends}{elseif="$type_n == 'following'"}Following{elseif="$type_n == 'followers'"}Followers{elseif="$type_n == 'list'"}{$users_list}{elseif="$type_n == 'members'"}{$members}{/if}</h1>
             <span class="count">{$displayedusers_n}/{$totalusers_n}</span>
         </div>
+        {if="$type_n == 'list'"}
+        <div class="tabs">{loop="shows_a"}<a href="{$value.url_n}"{if="$value.active_b"} class="active"{/if}>{$value.name_n}</a> {/loop}</div>
+        <div class="list-tools">
+            <div class="tabs">{loop="sorts_a"}<a href="{$value.url_n}"{if="$value.active_b"} class="active"{/if}>{$value.name_n}</a> {/loop}</div>
+            <form class="list-search" action="/userslist.php" role="search">
+                {if="$show_n != ''"}<input type="hidden" name="show" value="{$show_n}" />{/if}
+                {if="$sort_n != ''"}<input type="hidden" name="sort" value="{$sort_n}" />{/if}
+                <input type="search" name="q" value="{$q_n}" placeholder="{$username}" aria-label="{$search}" />
+                <button type="submit">{$search}</button>
+            </form>
+        </div>
+        {/if}
         <ol class="follow-list">
         {loop="list_a"}
             <li class="follow-list-item">
                 <a href="/{$value.username4link_n}"><img alt="{$value.username_n}" class="gravatar" src="{$value.avatar128_n}#" height="52" width="52" /></a>
                 <div class="follow-list-container">
                     <a href="/{$value.username4link_n}" class="follow-list-title">{$value.username_n}</a>
+                    {if="$value.online_b"}<span class="online-dot" title="{$online}"></span>{/if}{if="$value.desktop_b"}<svg class="on-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{$online_desktop}"><title>{$online_desktop}</title><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>{/if}{if="$value.mobile_b"}<svg class="on-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{$online_mobile}"><title>{$online_mobile}</title><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>{/if}
                     <div class="light">
                         {$value.name_n} {$value.surname_n}<br />
                         {if="$type_n == 'friends'"}{$friends_since}{elseif="$type_n == 'following'"}{$following_since}{elseif="$type_n == 'followers'"}{$following_since}{elseif="$type_n == 'list'"}{$registered_since}{elseif="$type_n == 'members'"}{$member_since}{/if}: {$value.since_n}
@@ -25,9 +38,19 @@
             </li>
         {/loop}
         </ol>
+        {if="$type_n == 'list'"}
+        {if="$pages_n > 1"}
+        <div class="pager">
+            <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
+            <span class="light">{$page_n} / {$pages_n}</span>
+            <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
+        </div>
+        {/if}
+        {else}
         <div class="pager">
             <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
             <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
         </div>
+        {/if}
 {if="$type_n == 'list'"}    </main>
 </div>{/if}

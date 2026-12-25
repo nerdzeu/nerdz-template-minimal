@@ -21,5 +21,12 @@
                 </tbody>
             </table>
         </div>
+        {if="$pages_n > 1"}
+        <div class="pager">
+            <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
+            <span class="light">{$page_n} / {$pages_n}</span>
+            <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
+        </div>
+        {/if}
     </main>
 </div>
