@@ -696,21 +696,46 @@ input[type="checkbox"], input[type="radio"] {
     text-decoration: none;
 }
 
-.follow-list-item-home .offline {
+.follow-list-item-home .name {
     color: var(--muted);
 }
 
+.follow-list-item-home.online .name {
+    color: var(--text);
+}
+
+/* online, and on what: N.presence sets the classes of the item (online, mobile, desktop) live */
 .follow-list-item-home .presence {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.follow-list-item-home.online .presence {
+    display: flex;
+}
+
+.follow-list-item-home .dot {
     width: 8px;
     height: 8px;
-    margin-left: auto;
     border-radius: 50%;
     background: var(--good);
 }
 
-.follow-list-item-home .offline + .presence,
-.follow-list-item-home .presence.off {
-    background: transparent;
+.on-mobile, .on-desktop {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--muted);
+}
+
+.follow-list-item-home .on-mobile, .follow-list-item-home .on-desktop {
+    display: none;
+}
+
+.follow-list-item-home.mobile .on-mobile, .follow-list-item-home.desktop .on-desktop {
+    display: block;
 }
 
 .gravatar-home, .avatar {

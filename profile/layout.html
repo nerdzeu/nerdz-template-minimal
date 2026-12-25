@@ -17,6 +17,7 @@
             <div class="handle">{$name_n} {$surname_n}</div>
             <div class="presence-line">
                 <span class="dot{if="$online_b"} on{/if}"></span>{if="$online_b"}{$online}{else}{$offline}{/if}
+                {if="$desktop_b"}<svg class="on-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{$online_desktop}"><title>{$online_desktop}</title><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>{/if}{if="$mobile_b"}<svg class="on-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{$online_mobile}"><title>{$online_mobile}</title><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>{/if}
             </div>
         {if="$canshowmenu_b"}
             <div class="profile-actions">
