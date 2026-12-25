@@ -1847,6 +1847,10 @@ th[id]:not(:empty) {
     user-select: none;
 }
 
+.tabs > a:hover {
+    text-decoration: none;
+}
+
 .tabs > *:hover {
     color: var(--text);
 }
@@ -1928,6 +1932,41 @@ th[id]:not(:empty) {
     min-height: 28px;
     padding: calc(3px * var(--sp)) calc(12px * var(--sp));
     font-size: .82em;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: var(--good);
+}
+
+.follow-list-container .on-mobile, .follow-list-container .on-desktop {
+    margin-right: 4px;
+    vertical-align: -2px;
+}
+
+.list-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0 calc(12px * var(--sp));
+}
+
+.list-search {
+    display: flex;
+    flex: 1 1 220px;
+    gap: calc(8px * var(--sp));
+    max-width: 380px;
+    margin-bottom: calc(16px * var(--sp));
+}
+
+.list-search input {
+    flex: 1;
+    min-width: 0;
 }
 
 /* --------------------------------------------------------- simple pages */

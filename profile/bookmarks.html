@@ -1,6 +1,7 @@
 <div id="main" class="wide">
     <main id="center_col" data-type="{if="$project_b"}project{else}profile{/if}">
         <h1 class="page-head">{$bookmarks}</h1>
+        <div class="tabs"><a href="/bookmarks.php"{if="!$project_b"} class="active"{/if}>{$profiles}</a><a href="/bookmarks.php?project=1"{if="$project_b"} class="active"{/if}>{$projects}</a></div>
         <div class="card table-card">
             <table class="list">
                 <thead><tr>
@@ -21,9 +22,12 @@
                 </tbody>
             </table>
         </div>
+        {if="$pages_n > 1"}
         <div class="pager">
             <span>{if="!empty($prev_url_n)"}<a href="{$prev_url_n}" rel="prev">← Prev</a>{/if}</span>
+            <span class="light">{$page_n} / {$pages_n}</span>
             <span>{if="!empty($next_url_n)"}<a href="{$next_url_n}" rel="next">Next →</a>{/if}</span>
         </div>
+        {/if}
     </main>
 </div>
