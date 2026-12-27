@@ -116,6 +116,19 @@ $(document).ready(function() {
         }, function(data) {
             $("#cont").html(data);
         });
+    }).on("click", "#newsecret", function() {
+        if (!confirm("Make a new secret? The one the application uses now stops working at once.")) {
+            return;
+        }
+        var res = $("#newsecret-res");
+        res.text(loading);
+        N.json.post("/pages/preferences/applications.html.html.json.php?action=secret", $("#edappform").serialize(), function(d) {
+            if (d.status != "ok") {
+                res.html(d.message);
+                return;
+            }
+            res.text("Save it now, it can't be shown again: ").append($("<code>").css("overflow-wrap", "anywhere").text(d.message.secret));
+        });
     }).on("submit", "#edappform", function(e) {
         e.preventDefault();
         var r = $("#res");
