@@ -836,6 +836,28 @@ input[type="checkbox"], input[type="radio"] {
     display: none;
 }
 
+/* ------------------------------------------------- new posts (N.feed) */
+
+/* takes no room: showing it must not move the posts that are being read */
+.feed-new {
+    position: sticky;
+    top: calc(var(--topbar-h) + 10px);
+    z-index: 30;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.feed-new button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    font-weight: 600;
+}
+
 /* ------------------------------------------------------------ posts */
 #postlist {
     display: flex;
