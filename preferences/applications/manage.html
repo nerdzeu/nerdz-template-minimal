@@ -29,6 +29,8 @@
     <div>
         <ul class="chips">{loop="$scopes_a"}<li>{$value}</li>{/loop}</ul>
     </div>
+    <span></span>
+    <div><label class="check"><input type="checkbox" name="listed" value="1"{if="$listed_b"} checked{/if} /> <span>{$apps_list_show}</span></label> <a class="small" href="/applications.php">{$apps_list}</a></div>
     <input type="hidden" name="tok" value="{$tok_n}" />
     <span></span>
     <div class="inline"><button type="submit">{$edit}</button><span id="res" class="small light" role="status"></span></div>
