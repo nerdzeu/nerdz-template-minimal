@@ -4,7 +4,7 @@
         {if="isset($error_n)"}
             <div class="error">{$error_n}</div>
         {else}
-            <h1>{$client_n}</h1>
+            <h1>{$client_n}{if="$official_b"} <span class="official">{$apps_official}</span>{/if}</h1>
             <p class="light">{$description_n}</p>
             <form action="{$authorizeurl_n}" method="GET">
                 <p><b>{$client_n}</b> {$would}:</p>
