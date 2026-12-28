@@ -26,6 +26,8 @@
             <div>
                 <div class="stack">{loop="scopes_a"}<label class="check"><input type="checkbox" name="scopes[]" value="{$key}" /> <b>{$key}</b> {$value}</label>{/loop}</div>
             </div>
+            <span></span>
+            <div><label class="check"><input type="checkbox" name="listed" value="1" /> <span>{$apps_list_show}</span></label></div>
             <label for="app-captcha">{$captcha}</label>
             <div>
                 <div class="captcha-row">
