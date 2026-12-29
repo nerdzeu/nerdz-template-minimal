@@ -1,15 +1,15 @@
 <div id="main">
     <aside id="left_col" class="drawer sticky" aria-label="{$menu}">
+        {if="!empty($trending_a)"}
+        <div class="title">{$trending}</div>
+        <ul class="trends">
+        {loop="trending_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
+        </ul>
+        {/if}
         {if="!empty($newest_a)"}
         <div class="title">{$newest_trends}</div>
         <ul class="trends">
         {loop="newest_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
-        </ul>
-        {/if}
-        {if="!empty($popular_a)"}
-        <div class="title">{$most_popular_trends}</div>
-        <ul class="trends">
-        {loop="popular_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
         </ul>
         {/if}
         {include="common/sidelinks"}
