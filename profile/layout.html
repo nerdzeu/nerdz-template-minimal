@@ -98,6 +98,14 @@
             <ul class="chips">{loop="interests_a"}<li>{$value}</li>{/loop}</ul>
         </div></div>
     {/if}
+    {if="!empty($hashtags_a)"}
+        <div class="side-section"><div class="card">
+            <div class="title">{$hashtags}</div>
+            <ul class="trends">
+            {loop="hashtags_a"}<li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>{/loop}
+            </ul>
+        </div></div>
+    {/if}
     {if="!empty($ownerof_a) || !empty($memberof_a) || !empty($userof_a)"}
         <div class="side-section"><div class="card side-links">
         {if="!empty($ownerof_a)"}
