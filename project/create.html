@@ -34,7 +34,7 @@ $(function() {
         N.json.createProject($(this).serialize(), function(d) {
             $("#err").html(d.message);
             if (d.status == "ok") {
-                location.href = "/" + encodeURIComponent($("#create-name").val()) + ":";
+                location.href = "/" + encodeURIComponent($("#create-name").val().trim()) + ":";
             }
         });
     });
